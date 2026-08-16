@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Y.E.AH Foundation • VA Honors 8 AI Learning</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--bg:#f7f7f2;--card:#fff;--ink:#111315;--muted:#68707a;--line:#deded5;--accent:#c99422;--gold:#c99422;--green:#58751f;--darkgreen:#324a16;--soft:#f4f1e7;--good:#166534;--warn:#92400e;--bad:#991b1b}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}.app{min-height:100vh}.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1200px;margin:auto;padding:12px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.02em}.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+nav{display:flex;gap:6px;flex-wrap:wrap}.navbtn,.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer}.navbtn.active,.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.main{max-width:1200px;margin:auto;padding:24px 18px 60px}.hero{display:grid;grid-template-columns:1.5fr .9fr;gap:18px;margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px rgba(15,23,42,.04)}
+h1,h2,h3{letter-spacing:-.025em;margin-top:0}h1{font-size:30px;margin-bottom:8px}h2{font-size:21px}h3{font-size:16px}.muted{color:var(--muted)}.kicker{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.metric b{font-size:22px;display:block}
+.bar{height:9px;border-radius:99px;background:#e7ecf3;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 8px;background:#fff}
+.lessonHead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.timepill{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:6px 9px;font-weight:700;font-size:12px}
+.passage{font-family:Georgia,serif;font-size:17px;line-height:1.75;background:#fbfcfe;border:1px solid var(--line);border-radius:14px;padding:18px}.strategy{border-left:4px solid var(--accent);background:var(--soft);padding:14px 16px;border-radius:10px}.strategy ol{margin:8px 0 0 20px}.question{border-top:1px solid var(--line);padding:18px 0}.question:first-child{border-top:0}.choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer}.choice.selected{outline:2px solid var(--ink)}
+.answerRow{display:flex;gap:8px}.answerRow input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px}.hintbox{margin-top:8px;padding:10px 12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:14px}.feedback{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:14px}.feedback.good{background:#f0fdf4;color:var(--good);border:1px solid #bbf7d0}.feedback.bad{background:#fef2f2;color:var(--bad);border:1px solid #fecaca}
+.steps{counter-reset:s}.step{display:flex;gap:10px;margin:9px 0}.step:before{counter-increment:s;content:counter(s);min-width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}.weekgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.weekbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 5px;cursor:pointer;font-size:12px}.weekbtn.active{background:var(--ink);color:#fff}.daytabs{display:flex;gap:7px;margin-top:10px}.daybtn{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px;cursor:pointer}.daybtn.active{background:var(--soft);font-weight:800}.notice{padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:12px}.reportText{white-space:pre-wrap;border:1px solid var(--line);background:#fbfcfe;border-radius:12px;padding:15px;max-height:530px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}.resource{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.resource a{color:inherit;font-weight:700}
+label{font-size:13px;font-weight:700;display:block;margin:10px 0 5px}.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}summary{cursor:pointer;font-weight:700}
+footer{max-width:1200px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
+
+.brandWrap{display:flex;align-items:center;gap:10px}.brandmark{width:54px;height:54px;object-fit:contain;border-radius:50%;background:#080808}.brandText{font-weight:900;letter-spacing:-.025em}.brandText small{display:block;color:var(--muted);font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.logoHero{display:block;width:min(210px,70%);margin:2px auto 12px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}.gold{color:var(--gold)}.green{color:var(--green)}
+.brandRibbon{margin-top:18px;background:#0c0d0c;color:#fff;border:1px solid #2c2b24;border-radius:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brandRibbon img{width:64px;height:64px;object-fit:contain}.brandRibbon b{color:#e3b54b}.brandRibbon small{color:#d4d4cd}
+.aiCallout{margin-top:16px;border:1px solid #d9c58c;background:linear-gradient(135deg,#fffdf7,#f7f2df);border-radius:14px;padding:15px}.aiCallout .aiTitle{display:flex;gap:10px;align-items:center}.aiBadge{width:34px;height:34px;border-radius:50%;background:#111;color:#e9ba4a;display:grid;place-items:center;font-weight:900}.aiQuick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.aiQuick .btn{background:#fff}.aiQuick .btn:hover{border-color:var(--gold)}
+.aiLayout{display:grid;grid-template-columns:.82fr 1.4fr;gap:16px}.aiPanel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.aiResponse{min-height:280px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfbf8}.aiEmpty{display:grid;place-items:center;min-height:250px;color:var(--muted);text-align:center}.status{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 9px;font-size:12px;font-weight:800}.statusDot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}.status.online .statusDot{background:#22c55e}.status.fallback .statusDot{background:#f59e0b}.aiSteps{margin:10px 0;padding-left:20px}.aiSteps li{margin:7px 0}.resourceLink{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin:8px 0;background:#fff}.resourceLink:hover{border-color:var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.05)}.resourceLink small{display:block;color:var(--muted);margin-top:3px}.domainList{display:flex;flex-wrap:wrap;gap:6px}.domain{font-size:11px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 7px}.aiInput{min-height:92px;resize:vertical}.aiMode{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px}.aiLog{font-size:12px;color:var(--muted)}
+.foundationHero{background:linear-gradient(145deg,#0a0b09,#171911);color:#fff;border-color:#27291f;position:relative;overflow:hidden}.foundationHero:after{content:"";position:absolute;right:-80px;bottom:-110px;width:300px;height:300px;background:url('assets/yeah-foundation-logo.png') center/contain no-repeat;opacity:.08}.foundationHero .muted{color:#d3d3cc}.foundationHero .metric{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}.foundationHero .bar{background:rgba(255,255,255,.14)}.foundationHero .bar span{background:#d8aa3c}.foundationHero .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#fff}
+@media(max-width:850px){.aiLayout{grid-template-columns:1fr}.brandText small{font-size:9px}.brandmark{width:46px;height:46px}.brandRibbon{align-items:flex-start}}
+
+@media(max-width:850px){.hero,.grid2,.grid3{grid-template-columns:1fr}.weekgrid{grid-template-columns:repeat(4,1fr)}.topin{align-items:flex-start;flex-direction:column}.lessonHead{flex-direction:column}}
+@media print{.top,nav,.actions,.weekPicker,footer{display:none!important}.main{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}.reportText{max-height:none;overflow:visible}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="topin"><div class="brandWrap"><img class="brandmark" src="assets/yeah-foundation-logo.png" alt="Y.E.AH Foundation logo"><div class="brandText">Y.E.AH Foundation • VA Honors 8 <small>Ran by Jae the Mentor • Adaptive SOL + AI Study Coach</small></div></div><nav id="nav"></nav></div></header>
+<main class="main" id="main"></main>
+<footer>Y.E.AH Foundation • Youth Empowering Achievement Help • Building Better Futures, One Youth at a Time. Core curriculum aligns to Virginia's 2024 English Standards of Learning and 2023 Mathematics Standards of Learning.</footer>
+</div>
+<script>
+const CURRICULUM = [{"week": 1, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Central idea + strongest evidence", "mathStandard": "8.NS.1", "mathFocus": "Rational & Irrational Numbers", "mathKind": "classify", "mathGoal": "Classify, compare, and order rational and irrational numbers."}, {"week": 2, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Central idea across paragraphs", "mathStandard": "8.NS.2", "mathFocus": "Square Roots, Cube Roots & Estimation", "mathKind": "roots", "mathGoal": "Estimate and reason about square roots and cube roots."}, {"week": 3, "readingStandard": "VA English 2024 • Reading Literary Text", "readingFocus": "Theme + character change", "mathStandard": "8.CE.1", "mathFocus": "Scientific Notation & Powers of Ten", "mathKind": "scientific", "mathGoal": "Operate with numbers written using powers of ten."}, {"week": 4, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Text structure + central idea", "mathStandard": "8.PFA.1", "mathFocus": "Equivalent Algebraic Expressions", "mathKind": "expressions", "mathGoal": "Represent, simplify, and generate equivalent expressions."}, {"week": 5, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Author's claim, tradeoffs + evidence", "mathStandard": "8.PFA.1", "mathFocus": "Distributive Property & Like Terms", "mathKind": "expressions2", "mathGoal": "Simplify increasingly complex linear expressions."}, {"week": 6, "readingStandard": "VA English 2024 • Reading Literary Text", "readingFocus": "Theme, motivation + inference", "mathStandard": "8.PFA.4", "mathFocus": "Multistep Linear Equations", "mathKind": "equations", "mathGoal": "Solve multistep equations in one variable."}, {"week": 7, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Cause/effect + technical vocabulary", "mathStandard": "8.PFA.4", "mathFocus": "Variables on Both Sides", "mathKind": "equations2", "mathGoal": "Solve and justify equations with variables on both sides."}, {"week": 8, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Compare perspectives + evidence", "mathStandard": "8.PFA.5", "mathFocus": "Linear Inequalities", "mathKind": "inequalities", "mathGoal": "Solve, represent, and interpret one-variable inequalities."}, {"week": 9, "readingStandard": "VA English 2024 • Reading Literary Text", "readingFocus": "Theme + fairness inference", "mathStandard": "8.PFA.2", "mathFocus": "Relations & Functions", "mathKind": "functions", "mathGoal": "Determine whether relations are functions and interpret representations."}, {"week": 10, "readingStandard": "VA English 2024 • Research / Media Literacy", "readingFocus": "Credibility + corroboration", "mathStandard": "8.PFA.3", "mathFocus": "Slope & Rate of Change", "mathKind": "slope", "mathGoal": "Determine and interpret slope from points, tables, and graphs."}, {"week": 11, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Cause/effect + inference", "mathStandard": "8.PFA.3", "mathFocus": "Linear Equations y = mx + b", "mathKind": "linear", "mathGoal": "Write and interpret linear equations."}, {"week": 12, "readingStandard": "VA English 2024 • Reading Literary Text", "readingFocus": "Point of view + evidence", "mathStandard": "8.PFA.3", "mathFocus": "Compare Linear Relationships", "mathKind": "linearcompare", "mathGoal": "Compare rates of change and initial values across representations."}, {"week": 13, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Central idea + domain vocabulary", "mathStandard": "8.MG.3", "mathFocus": "Transformations on the Coordinate Plane", "mathKind": "transform", "mathGoal": "Apply translations, reflections, and rotations."}, {"week": 14, "readingStandard": "VA English 2024 • Media Literacy", "readingFocus": "Author's purpose + privacy claims", "mathStandard": "8.MG.4", "mathFocus": "Similarity, Congruence & Scale", "mathKind": "similarity", "mathGoal": "Reason about similarity, congruence, and scale factors."}, {"week": 15, "readingStandard": "VA English 2024 • Reading Literary Text", "readingFocus": "Theme + leadership inference", "mathStandard": "8.MG.1", "mathFocus": "Pythagorean Theorem", "mathKind": "pythag", "mathGoal": "Use the Pythagorean theorem in mathematical and contextual problems."}, {"week": 16, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Sequence + scientific explanation", "mathStandard": "8.MG.2", "mathFocus": "Distance & Geometry Applications", "mathKind": "distance", "mathGoal": "Use coordinate and geometric reasoning to find distances and measures."}, {"week": 17, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Connections across disciplines", "mathStandard": "8.MG.5", "mathFocus": "Volume & Surface-Area Reasoning", "mathKind": "volume", "mathGoal": "Solve problems involving three-dimensional figures and measurement."}, {"week": 18, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Problem/solution + synthesis", "mathStandard": "8.PS.1", "mathFocus": "Probability & Sample Spaces", "mathKind": "probability", "mathGoal": "Represent and reason about probability in multi-stage situations."}, {"week": 19, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Evidence reliability + conclusions", "mathStandard": "8.PS.2", "mathFocus": "Boxplots & Comparing Data Sets", "mathKind": "boxplot", "mathGoal": "Describe and compare distributions using measures and boxplots."}, {"week": 20, "readingStandard": "VA English 2024 • Reading Literary Text", "readingFocus": "Theme + pacing/characterization", "mathStandard": "8.PS.3", "mathFocus": "Scatterplots & Association", "mathKind": "scatter", "mathGoal": "Analyze bivariate data, patterns, and association."}, {"week": 21, "readingStandard": "VA English 2024 • Argumentative Reading", "readingFocus": "Claims, counterclaims + evidence", "mathStandard": "8.PS.3", "mathFocus": "Lines of Best Fit & Prediction", "mathKind": "bestfit", "mathGoal": "Estimate trends and make justified predictions from data."}, {"week": 22, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Process + evidence", "mathStandard": "8.PFA.1–5", "mathFocus": "Algebra Synthesis", "mathKind": "mixedalgebra", "mathGoal": "Integrate expressions, equations, inequalities, and functions."}, {"week": 23, "readingStandard": "VA English 2024 • Media Literacy", "readingFocus": "Framing, tone + comparison", "mathStandard": "8.NS / 8.MG / 8.PS", "mathFocus": "Quantitative Reasoning Synthesis", "mathKind": "mixedquant", "mathGoal": "Integrate number, geometry, probability, and statistics."}, {"week": 24, "readingStandard": "VA English 2024 • Reading Informational Text", "readingFocus": "Examples + generalization", "mathStandard": "Grade 8 SOL Review", "mathFocus": "Honors SOL Readiness & Extension", "mathKind": "review", "mathGoal": "Cumulative spiral review with honors-level justification."}];
+const READING = [{"title": "Why Cities Plant More Trees", "genre": "Informational / Environmental Science", "topic": "urban tree canopies", "main": "Expanding urban tree canopies can improve public health and neighborhood resilience when cities plan planting and maintenance carefully.", "s1": "Trees shade pavement and buildings, which can lower surface temperatures during hot weather.", "s2": "Leaves and roots help manage stormwater by slowing rainfall and increasing the amount of water absorbed into soil.", "s3": "Long-term success depends on selecting species for local conditions and funding care after the trees are planted.", "vocab": "resilience", "vocabMeaning": "the ability to recover or adapt after difficulty", "purpose": "inform", "structure": "cause and effect", "tone": "measured", "inference": "planting trees without long-term care may produce fewer benefits than planners expect", "keywords": ["trees", "health", "resilience", "planning"]}, {"title": "The Hidden Work of a Space Mission", "genre": "Informational / STEM", "topic": "space mission planning", "main": "Successful space missions depend on years of coordinated testing, communication, and problem solving before a spacecraft ever leaves Earth.", "s1": "Engineers test components repeatedly because a small failure can become impossible to repair after launch.", "s2": "Scientists and mission planners must agree on which measurements matter most so limited time and power are used wisely.", "s3": "Teams rehearse emergencies on Earth to prepare for decisions that may need to be made quickly in space.", "vocab": "contingency", "vocabMeaning": "a possible future event or problem that requires preparation", "purpose": "inform", "structure": "sequence", "tone": "analytical", "inference": "mission success depends as much on preparation and teamwork as on advanced technology", "keywords": ["missions", "testing", "teamwork", "preparation"]}, {"title": "A Library After the Storm", "genre": "Literary Fiction", "topic": "community recovery", "main": "A neighborhood begins to recover from a damaging storm when residents rebuild a shared library and rediscover their connections to one another.", "s1": "At first, the damaged building seems like one more loss among many broken homes and flooded streets.", "s2": "Residents begin bringing dry books, tools, and spare shelves, turning the cleanup into a daily gathering place.", "s3": "By reopening day, the library is smaller than before, but people value it more because they rebuilt it together.", "vocab": "salvage", "vocabMeaning": "to save something from loss or destruction", "purpose": "entertain", "structure": "chronological", "tone": "hopeful", "inference": "shared work can strengthen a community after hardship", "keywords": ["community", "library", "rebuild", "connection"]}, {"title": "How Maps Shape Decisions", "genre": "Informational / Geography", "topic": "maps and data", "main": "Maps do more than show locations; the choices mapmakers make about scale, categories, and emphasis can influence how people understand a problem.", "s1": "A map showing county averages can hide differences between neighborhoods within the same county.", "s2": "Color ranges and category boundaries can make changes appear dramatic or minor even when the underlying data are the same.", "s3": "Responsible readers compare the map with its data source, scale, legend, and date before drawing conclusions.", "vocab": "emphasis", "vocabMeaning": "special importance or attention given to something", "purpose": "inform", "structure": "problem and solution", "tone": "cautionary", "inference": "readers should evaluate how a map was constructed before treating it as neutral evidence", "keywords": ["maps", "choices", "data", "interpret"]}, {"title": "The Cost of Fast Fashion", "genre": "Informational / Economics", "topic": "fast fashion", "main": "Low-cost, rapidly changing clothing trends create tradeoffs involving consumer spending, labor, and environmental waste.", "s1": "Frequent style changes encourage shoppers to replace usable clothing more quickly.", "s2": "Low prices can depend on large production volumes and complex global supply chains.", "s3": "Repairing, reusing, and buying fewer durable items can reduce waste, although those choices may cost more at first.", "vocab": "tradeoff", "vocabMeaning": "a balance in which gaining one benefit requires giving up another", "purpose": "inform", "structure": "cause and effect", "tone": "balanced", "inference": "cheap purchase prices do not necessarily represent the full social or environmental cost of clothing", "keywords": ["fashion", "cost", "waste", "tradeoff"]}, {"title": "The Debate Team's Last Question", "genre": "Literary Fiction", "topic": "intellectual humility", "main": "A confident student becomes a stronger debater after learning that understanding an opposing argument is more valuable than simply preparing a quick rebuttal.", "s1": "Maya enters practice certain that the fastest speaker will control the round.", "s2": "Her coach asks her to summarize the opposing position so fairly that the other side would agree with her summary.", "s3": "At the tournament, Maya pauses before answering and uses the other team's strongest evidence to frame her response.", "vocab": "rebuttal", "vocabMeaning": "a response intended to show why an opposing claim is wrong", "purpose": "entertain", "structure": "chronological", "tone": "reflective", "inference": "careful listening can improve persuasive speaking", "keywords": ["debate", "listen", "argument", "understand"]}, {"title": "Why Sleep Changes Learning", "genre": "Informational / Health Science", "topic": "sleep and learning", "main": "Adequate sleep supports learning because the brain uses sleep to stabilize memories, regulate attention, and prepare for new information.", "s1": "Students who are exhausted often have difficulty sustaining attention long enough to encode new information.", "s2": "During sleep, recently learned information is reorganized and connected with existing knowledge.", "s3": "Consistent sleep schedules can improve readiness to learn even when total study time does not increase.", "vocab": "consolidate", "vocabMeaning": "to combine or strengthen into a more stable form", "purpose": "inform", "structure": "cause and effect", "tone": "scientific", "inference": "studying later is not always useful if it sharply reduces sleep", "keywords": ["sleep", "learning", "memory", "attention"]}, {"title": "A Bridge Between Neighborhoods", "genre": "Informational / Civics & Engineering", "topic": "public infrastructure", "main": "Infrastructure projects succeed best when technical design is combined with meaningful input from the communities that will use them.", "s1": "Engineers can calculate safe dimensions, traffic loads, and construction materials.", "s2": "Residents may identify walking routes, safety concerns, or access needs that are not obvious in technical drawings.", "s3": "Projects that combine both forms of knowledge can solve the intended problem while earning stronger public trust.", "vocab": "stakeholder", "vocabMeaning": "a person or group affected by a decision or project", "purpose": "inform", "structure": "compare and contrast", "tone": "constructive", "inference": "technical expertise alone may miss important human factors", "keywords": ["infrastructure", "community", "design", "input"]}, {"title": "The Algorithm in the Hallway", "genre": "Literary / Technology", "topic": "fairness in algorithms", "main": "A student questions an automated school system after discovering that efficient rules can still create unfair outcomes when they ignore context.", "s1": "The system flags repeated late arrivals without recording whether a bus route caused the delay.", "s2": "Jordan notices that students from one neighborhood receive more warnings even though they use the same school transportation.", "s3": "After students present the pattern, administrators revise the system so transportation delays are reviewed before penalties are assigned.", "vocab": "bias", "vocabMeaning": "a systematic preference or unfair tendency", "purpose": "entertain", "structure": "problem and solution", "tone": "thoughtful", "inference": "automated decisions still require human review and accountability", "keywords": ["algorithm", "fair", "context", "review"]}, {"title": "What Makes a Source Credible?", "genre": "Informational / Research", "topic": "source credibility", "main": "Evaluating a source requires examining evidence, expertise, transparency, and corroboration rather than relying on appearance or popularity.", "s1": "A polished website can still make unsupported claims if it does not identify evidence or qualified authors.", "s2": "A credible source explains where information came from and allows readers to inspect the evidence.", "s3": "Strong researchers compare important claims with independent sources before accepting them.", "vocab": "corroborate", "vocabMeaning": "to confirm a claim by using additional evidence or sources", "purpose": "instruct", "structure": "classification", "tone": "direct", "inference": "popularity is a weak substitute for verifiable evidence", "keywords": ["source", "evidence", "credible", "verify"]}, {"title": "When a River Changes Course", "genre": "Informational / Earth Science", "topic": "river systems", "main": "Rivers continually reshape landscapes because flowing water erodes, carries, and deposits sediment over time.", "s1": "Fast water can remove soil and rock from the outside of bends where current speed is greater.", "s2": "Slower water deposits sediment on the inside of bends, gradually changing the river's path.", "s3": "Floods can accelerate these processes and sometimes create an entirely new channel.", "vocab": "sediment", "vocabMeaning": "small particles of rock, soil, or other material carried and deposited by water", "purpose": "inform", "structure": "cause and effect", "tone": "objective", "inference": "a riverbank that looks stable today may change significantly over many years", "keywords": ["river", "erosion", "sediment", "change"]}, {"title": "The Photograph in the Attic", "genre": "Literary Fiction", "topic": "memory and perspective", "main": "A teenager learns that family history becomes more accurate when memories from several people are considered together.", "s1": "Nia first assumes an old photograph proves her grandfather disliked public attention.", "s2": "Her aunt remembers that he had been nervous because the picture was taken just before an important speech.", "s3": "A newspaper clipping later shows that he volunteered to give the speech despite his fear.", "vocab": "perspective", "vocabMeaning": "a particular way of viewing or understanding an event", "purpose": "entertain", "structure": "chronological", "tone": "curious", "inference": "one piece of evidence may not be enough to explain a person's motives", "keywords": ["memory", "perspective", "evidence", "family"]}, {"title": "Why Pollinators Matter", "genre": "Informational / Biology", "topic": "pollination", "main": "Pollinators support ecosystems and food systems by moving pollen among flowers, which helps many plants reproduce.", "s1": "Bees, butterflies, birds, and other animals carry pollen as they feed on nectar or pollen.", "s2": "Many fruits, seeds, and nuts depend partly on animal pollination.", "s3": "Planting diverse flowering species and reducing unnecessary pesticide use can support pollinator populations.", "vocab": "diversity", "vocabMeaning": "the presence of many different kinds or varieties", "purpose": "inform", "structure": "cause and effect", "tone": "informative", "inference": "declines in pollinator populations can affect organisms beyond the pollinators themselves", "keywords": ["pollinators", "plants", "food", "ecosystem"]}, {"title": "The Price of a Free App", "genre": "Informational / Digital Literacy", "topic": "data privacy", "main": "A digital service can be free in money while still requiring users to exchange attention, personal data, or behavioral information.", "s1": "Some services earn revenue by showing advertisements chosen from information about user activity.", "s2": "Permissions may allow an app to collect location, contacts, or usage patterns that are not obvious from the download screen.", "s3": "Reading privacy settings and limiting unnecessary permissions helps users make more informed choices.", "vocab": "consent", "vocabMeaning": "permission given knowingly and voluntarily", "purpose": "inform", "structure": "problem and solution", "tone": "cautionary", "inference": "users should treat personal information as something valuable even when no purchase is required", "keywords": ["app", "privacy", "data", "cost"]}, {"title": "The Empty Chair", "genre": "Literary Fiction", "topic": "leadership and inclusion", "main": "A student leader learns that making room for quieter voices can improve a group's decisions.", "s1": "The planning committee initially follows the ideas of the three students who speak most often.", "s2": "A quiet student notices that the event schedule conflicts with the bus departure time for many classmates.", "s3": "After the group begins using a round-robin discussion, several overlooked problems are identified before the event.", "vocab": "inclusive", "vocabMeaning": "designed to involve and consider people with different needs or viewpoints", "purpose": "entertain", "structure": "problem and solution", "tone": "encouraging", "inference": "leadership includes creating conditions in which others can contribute", "keywords": ["leadership", "voices", "group", "decisions"]}, {"title": "How Vaccines Train the Immune System", "genre": "Informational / Life Science", "topic": "immune response", "main": "Vaccines prepare the immune system to recognize a threat by safely exposing it to information that helps the body build a faster future response.", "s1": "The immune system can create specialized cells that recognize features associated with a pathogen.", "s2": "Some of those cells remain after the initial response and can react more quickly during later exposure.", "s3": "Vaccination programs work best when accurate information, access, and appropriate medical guidance are available.", "vocab": "pathogen", "vocabMeaning": "a microorganism or agent capable of causing disease", "purpose": "inform", "structure": "sequence", "tone": "scientific", "inference": "immune memory allows the body to respond faster to a familiar threat", "keywords": ["vaccine", "immune", "memory", "response"]}, {"title": "The Mathematics of Music", "genre": "Informational / Arts & STEM", "topic": "patterns in music", "main": "Music and mathematics intersect through repeating patterns, ratios, timing, and structures that help organize sound.", "s1": "Rhythms divide time into repeated units that can be represented with fractions and ratios.", "s2": "Changing the length of a vibrating string changes its frequency and therefore the pitch listeners hear.", "s3": "Composers may break expected patterns deliberately to create tension or surprise.", "vocab": "frequency", "vocabMeaning": "the number of times a repeating event occurs in a given interval", "purpose": "inform", "structure": "classification", "tone": "curious", "inference": "mathematical patterns can explain parts of music without replacing artistic choice", "keywords": ["music", "math", "pattern", "ratio"]}, {"title": "A Community Garden's Second Season", "genre": "Informational / Community Studies", "topic": "community gardens", "main": "A community garden becomes sustainable when organizers treat shared space, schedules, and decision making as carefully as planting.", "s1": "The first season produces vegetables but also arguments about watering and unclaimed plots.", "s2": "Organizers create a shared calendar, written responsibilities, and regular meetings before the second season.", "s3": "The next harvest is larger partly because fewer plants are neglected and volunteers coordinate their work.", "vocab": "sustainable", "vocabMeaning": "able to continue over time without exhausting necessary resources", "purpose": "inform", "structure": "problem and solution", "tone": "practical", "inference": "organization can be as important as enthusiasm in a long-term community project", "keywords": ["garden", "organization", "community", "sustainable"]}, {"title": "Why Eyewitnesses Can Disagree", "genre": "Informational / Psychology", "topic": "memory reliability", "main": "Eyewitnesses can remember the same event differently because attention, stress, later information, and expectations influence memory.", "s1": "People focus on different details during a fast or stressful event.", "s2": "Questions asked afterward can unintentionally introduce information that becomes mixed with the original memory.", "s3": "Investigators reduce error by collecting independent accounts and avoiding leading questions.", "vocab": "reconstruct", "vocabMeaning": "to build again from available pieces or information", "purpose": "inform", "structure": "cause and effect", "tone": "careful", "inference": "confident testimony is not automatically perfectly accurate", "keywords": ["memory", "eyewitness", "attention", "accuracy"]}, {"title": "The Last Lap", "genre": "Literary Fiction / Sports", "topic": "discipline and pacing", "main": "A runner discovers that disciplined pacing and reflection can outperform the desire to start every race at maximum speed.", "s1": "Devin repeatedly leads the first lap but fades badly before the finish.", "s2": "His coach has him record lap times and compare how early speed affects later performance.", "s3": "In the championship, Devin starts slightly slower, keeps his planned pace, and finishes with his strongest final lap.", "vocab": "discipline", "vocabMeaning": "controlled practice and behavior directed toward a goal", "purpose": "entertain", "structure": "chronological", "tone": "motivational", "inference": "strategic restraint can support stronger long-term performance", "keywords": ["runner", "pace", "discipline", "performance"]}, {"title": "Should School Start Later?", "genre": "Argumentative / Education", "topic": "school start times", "main": "Arguments about later school start times require weighing adolescent sleep needs against transportation, athletics, family schedules, and district logistics.", "s1": "Supporters argue that later starts better match adolescent sleep patterns and may improve alertness.", "s2": "Opponents note that bus schedules, after-school activities, and family responsibilities may become more complicated.", "s3": "Strong policy decisions compare local data and likely benefits with the practical costs of changing schedules.", "vocab": "logistics", "vocabMeaning": "the detailed organization needed to carry out a complex plan", "purpose": "analyze", "structure": "compare and contrast", "tone": "balanced", "inference": "a policy can have a strong benefit and still require careful planning to implement", "keywords": ["school", "sleep", "schedule", "tradeoff"]}, {"title": "Restoring a Wetland", "genre": "Informational / Environmental Engineering", "topic": "wetland restoration", "main": "Wetland restoration can improve habitat and water quality, but successful projects must rebuild ecological processes rather than simply add water.", "s1": "Wetlands slow moving water, allowing some sediment and pollutants to settle.", "s2": "Native plants provide food and shelter while their roots stabilize soil.", "s3": "Restoration teams monitor water levels, plant survival, and wildlife over several years to judge whether the system is functioning.", "vocab": "restore", "vocabMeaning": "to return something toward a healthier or earlier condition", "purpose": "inform", "structure": "sequence", "tone": "technical", "inference": "restoration is a long-term process that requires monitoring after construction", "keywords": ["wetland", "restore", "habitat", "water"]}, {"title": "The Two Headlines", "genre": "Informational / Media Literacy", "topic": "news framing", "main": "Headlines can frame the same event differently by selecting particular facts, verbs, and context, so readers should examine the full report before forming conclusions.", "s1": "One headline may emphasize conflict while another emphasizes agreement reached later in the same meeting.", "s2": "Short headlines leave out background details that may change how an event is interpreted.", "s3": "Comparing coverage and reading beyond the headline reduces the chance of reacting to an incomplete frame.", "vocab": "frame", "vocabMeaning": "to present information from a particular angle or perspective", "purpose": "instruct", "structure": "compare and contrast", "tone": "cautionary", "inference": "two accurate headlines can still lead readers toward different impressions", "keywords": ["headline", "framing", "context", "compare"]}, {"title": "Designing for Everyone", "genre": "Informational / Engineering & Accessibility", "topic": "universal design", "main": "Designing products and spaces for a wide range of users from the beginning can improve access while often making the result easier for everyone to use.", "s1": "Curb cuts assist wheelchair users but also help people pushing strollers, carts, or bicycles.", "s2": "Captions support people who are deaf or hard of hearing and also help viewers in noisy or quiet environments.", "s3": "Considering varied users early is often more efficient than retrofitting access after a design is complete.", "vocab": "accessible", "vocabMeaning": "usable by people with a range of abilities and needs", "purpose": "inform", "structure": "examples and generalization", "tone": "positive", "inference": "accessibility features can create benefits beyond the group they were originally intended to support", "keywords": ["design", "access", "users", "everyone"]}];
+const RESOURCES = {"Reading • Central idea": {"title": "Central Idea & Evidence Re-teach", "steps": ["State the topic in 3–6 words.", "Ask what the author wants the reader to understand about that topic.", "Underline two details that repeat, explain, prove, or develop that understanding.", "Write one sentence broad enough to cover the whole text but specific enough to be supported by the text.", "Test the sentence: if a major paragraph does not fit, revise it."], "practice": "Tutor move: have the student explain why each paragraph exists, then combine the paragraph purposes into one central idea.", "links": [["Virginia 2024 English SOL", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/standards-of-learning"], ["VDOE English Instructional Resources", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/instructional-resources"]]}, "Reading • Evidence": {"title": "Text Evidence Re-teach", "steps": ["Read the question and identify exactly what must be proven.", "Find 2–3 candidate details in the text.", "Eliminate details that are true but do not answer the question.", "Choose the detail with the clearest logical connection.", "Explain the connection using: This detail supports the idea because..."], "practice": "Tutor move: require the student to defend why the best evidence is stronger than a tempting distractor.", "links": [["VDOE Text-Dependent Question Resources", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/instructional-resources"]]}, "Reading • Vocabulary": {"title": "Vocabulary in Context Re-teach", "steps": ["Cover the unfamiliar word.", "Read the sentence before and after it.", "Identify clues: definition, contrast, example, cause/effect, or tone.", "Substitute a possible meaning.", "Check whether the replacement preserves the sentence meaning."], "practice": "Tutor move: ask for a synonym and an original sentence using the word correctly.", "links": [["Project Gutenberg - free reading", "https://www.gutenberg.org/"]]}, "Reading • Inference": {"title": "Inference Re-teach", "steps": ["Separate what the text states from what you already know.", "Mark two details that point in the same direction.", "Write: The text suggests ___ because ___ and ___.", "Check that the inference does not go beyond the evidence."], "practice": "Tutor move: ask 'Which exact words made you think that?' after every inference.", "links": [["VDOE 2024 English SOL", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/standards-of-learning"]]}, "Reading • Author / Structure": {"title": "Author, Tone & Structure Re-teach", "steps": ["Identify the author's purpose.", "Notice repeated organizational signals.", "Name the structure: sequence, cause/effect, compare/contrast, problem/solution, classification, or examples.", "Identify words that reveal tone.", "Explain how the structure helps accomplish the purpose."], "practice": "Tutor move: have the student rewrite one paragraph in a different structure and discuss what changes.", "links": [["VDOE English Resources", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/instructional-resources"]]}, "8.NS": {"title": "Number Sense Tutor Guide", "steps": ["Identify the number form.", "Convert to a comparable form when useful.", "Estimate before calculating.", "Place or compare values using benchmarks.", "Justify the result with a number-line or magnitude statement."], "practice": "Use 3 quick examples, then 2 mixed comparisons with rational and irrational values.", "links": [["VDOE Grade 8 Math Resources", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/2023-sol-instructional-resources"], ["Khan Academy Grade 8 Math", "https://www.khanacademy.org/math/cc-eighth-grade-math"]]}, "8.CE": {"title": "Computation Tutor Guide", "steps": ["Estimate the size of the answer.", "Rewrite using a consistent form.", "Apply exponent/operation rules carefully.", "Calculate.", "Check reasonableness against the estimate."], "practice": "Model one problem aloud, then ask the student to narrate each step on the next two.", "links": [["VDOE 2023 Mathematics Resources", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/2023-sol-instructional-resources"]]}, "8.PFA": {"title": "Patterns, Functions & Algebra Tutor Guide", "steps": ["Represent the situation with an expression, equation, table, or graph.", "Identify what is known and unknown.", "Use inverse operations or relationship rules one step at a time.", "Keep both sides/representations equivalent.", "Check the result in the original situation."], "practice": "Require a verbal reason for every algebraic move: 'I did ___ because ___.'", "links": [["VDOE Grade 8 Math Resources", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/2023-sol-instructional-resources"], ["Desmos Calculator", "https://www.desmos.com/calculator"]]}, "8.MG": {"title": "Measurement & Geometry Tutor Guide", "steps": ["Sketch and label the figure.", "Identify known and unknown measures.", "Select a relationship or formula.", "Substitute values with units.", "Solve and check whether the result is geometrically reasonable."], "practice": "Have the student draw a second representation before using a formula.", "links": [["VDOE Grade 8 Math Resources", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/2023-sol-instructional-resources"], ["Desmos Geometry", "https://www.desmos.com/geometry"]]}, "8.PS": {"title": "Probability & Statistics Tutor Guide", "steps": ["Identify the variables and what the data represent.", "Choose an appropriate representation.", "Describe center, spread, shape, or association as relevant.", "Compare using evidence from the data.", "State a conclusion in context, including limits of the data."], "practice": "Ask the student to make one claim and cite two numerical or visual pieces of evidence.", "links": [["VDOE Grade 8 Math Resources", "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/2023-sol-instructional-resources"]]}};
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+const state=JSON.parse(localStorage.getItem("va8_state")||"null")||{
+  view:"dashboard",week:1,day:1,
+  settings:{studentName:"Student",teacherEmail:"",adminEmail:""},
+  answers:{},hintUse:{},aiSessions:[],resourceOpens:[],tutorHistory:[],aiSubject:"math",aiMode:"hint"
+};
+state.settings=state.settings||{studentName:"Student",teacherEmail:"",adminEmail:""};
+state.answers=state.answers||{}; state.hintUse=state.hintUse||{}; state.aiSessions=state.aiSessions||[]; state.resourceOpens=state.resourceOpens||[]; state.tutorHistory=state.tutorHistory||[];
+state.aiSubject=state.aiSubject||"math"; state.aiMode=state.aiMode||"hint";
+const APPROVED_DOMAINS=["doe.virginia.gov","khanacademy.org","desmos.com","ck12.org","readwritethink.org","gutenberg.org","nasa.gov","si.edu","loc.gov","pbslearningmedia.org"];
+const CURATED_RESOURCES={
+ reading:[
+  {title:"Virginia English Standards & Resources",url:"https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/instructional-resources",why:"Official Virginia English instructional resources."},
+  {title:"ReadWriteThink",url:"https://www.readwritethink.org/",why:"Reading comprehension, text analysis, and literacy learning resources."},
+  {title:"Project Gutenberg",url:"https://www.gutenberg.org/",why:"Free public-domain texts for additional reading practice."},
+  {title:"Library of Congress Education",url:"https://www.loc.gov/programs/teachers/",why:"Primary sources and educator-developed literacy resources."}
+ ],
+ math:[
+  {title:"Virginia Grade 8 Mathematics Resources",url:"https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/2023-sol-instructional-resources",why:"Official Virginia mathematics instructional resources."},
+  {title:"Khan Academy Grade 8 Math",url:"https://www.khanacademy.org/math/cc-eighth-grade-math",why:"Video lessons and interactive Grade 8 mathematics practice."},
+  {title:"Desmos",url:"https://www.desmos.com/calculator",why:"Interactive graphing for functions, slope, equations, and data."},
+  {title:"CK-12",url:"https://www.ck12.org/student/",why:"Free standards-based math explanations and practice."}
+ ]
+};
+function save(){localStorage.setItem("va8_state",JSON.stringify(state))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")}
+function current(){return CURRICULUM[state.week-1]}
+function readingMeta(){return READING[state.week-1]}
+function tier(){
+ const arr=Object.values(state.answers).filter(x=>x.correct!==undefined).slice(-20);
+ if(arr.length<4)return "On-Level";
+ const score=arr.reduce((a,x)=>a+(x.correct?1:0)-(.08*(x.hints||0)),0)/arr.length*100;
+ return score>=88?"Honors+":score<65?"Foundation":"On-Level";
+}
+function answerKey(subject, qid){return `w${state.week}d${state.day}-${subject}-${qid}`}
+function record(subject,qid,skill,correct,hints){
+ const k=answerKey(subject,qid);
+ state.answers[k]={week:state.week,day:state.day,subject,skill,correct,hints:hints||0,when:new Date().toISOString()};
+ save();
+}
+function setView(v){state.view=v;save();render()}
+function setWeek(w){state.week=w;save();render()}
+function setDay(d){state.day=d;save();render()}
+function nav(){
+ const items=[["dashboard","Student"],["ai","AI Study Coach"],["curriculum","6-Month Map"],["reports","Reports & Study Guide"],["tutor","Tutor Guide"],["settings","Settings"]];
+ document.getElementById("nav").innerHTML=items.map(([v,l])=>`<button class="navbtn ${state.view===v?"active":""}" onclick="setView('${v}')">${l}</button>`).join("");
+}
+function masteryFor(filterFn){
+ const arr=Object.values(state.answers).filter(filterFn);
+ if(!arr.length)return {n:0,score:0,hints:0};
+ const weighted=arr.reduce((a,x)=>a+(x.correct?1:0)-(.08*(x.hints||0)),0);
+ return {n:arr.length,score:Math.max(0,Math.round(weighted/arr.length*100)),hints:arr.reduce((a,x)=>a+(x.hints||0),0)};
+}
+function dayDone(subject){
+ const x=Object.values(state.answers).filter(a=>a.week===state.week&&a.day===state.day&&a.subject===subject);
+ return x.length>=4;
+}
+function weekPicker(){
+ return `<div class="card weekPicker"><div class="kicker">Choose Week & Day</div><div class="weekgrid">${CURRICULUM.map(w=>`<button class="weekbtn ${w.week===state.week?"active":""}" onclick="setWeek(${w.week})">W${w.week}</button>`).join("")}</div>
+ <div class="daytabs">${DAYS.map((d,i)=>`<button class="daybtn ${state.day===i+1?"active":""}" onclick="setDay(${i+1})">${d.slice(0,3)}</button>`).join("")}</div></div>`;
+}
+function dashboard(){
+ const all=masteryFor(()=>true), read=masteryFor(x=>x.subject==="reading"), math=masteryFor(x=>x.subject==="math"), c=current();
+ return `<div class="hero"><div class="card foundationHero"><div class="kicker">Today's 2-Hour Plan • Week ${state.week}, ${DAYS[state.day-1]}</div><h1>${esc(state.settings.studentName)}'s Honors Learning Lab</h1><p class="muted">Adaptive tier: <b>${tier()}</b>. Complete 60 minutes of reading and 60 minutes of mathematics. Hints are available twice on every practice item.</p>
+ <div class="grid3"><div class="metric"><span class="muted">Overall mastery</span><b>${all.n?all.score+"%":"—"}</b><div class="bar"><span style="width:${all.score}%"></span></div></div><div class="metric"><span class="muted">Reading</span><b>${read.n?read.score+"%":"—"}</b><div class="bar"><span style="width:${read.score}%"></span></div></div><div class="metric"><span class="muted">Math</span><b>${math.n?math.score+"%":"—"}</b><div class="bar"><span style="width:${math.score}%"></span></div></div></div>
+ </div><div class="card"><img class="logoHero" src="assets/yeah-foundation-logo.png" alt="Y.E.AH Foundation"><div class="kicker">This Week</div><h2>Week ${state.week}</h2><p><b>Reading:</b> ${esc(c.readingFocus)}</p><p><b>Math:</b> ${esc(c.mathFocus)}</p><div class="chips"><span class="chip">${esc(c.readingStandard)}</span><span class="chip">${esc(c.mathStandard)}</span></div><div class="actions"><button class="btn primary" onclick="document.getElementById('readingLesson').scrollIntoView({behavior:'smooth'})">Start today's lesson</button></div></div></div>
+ ${aiDashboardCallout()}
+ ${weekPicker()}
+ ${readingLesson()}
+ ${mathLesson()}`;
+}
+function buildPassage(m){
+ return `<p><b>${esc(m.title)}</b></p>
+ <p>${esc(m.main)} This question matters because ${esc(m.topic)} affects choices people make in schools, communities, science, or public life. A useful way to understand the issue is to examine several connected details rather than relying on a single striking fact.</p>
+ <p>${esc(m.s1)} ${esc(m.s2)} Together, these details develop the text's explanation and show how one part of the topic connects with another.</p>
+ <p>${esc(m.s3)} The word <em>${esc(m.vocab)}</em> is especially important here; in this passage it means ${esc(m.vocabMeaning)}. Readers should notice how that word supports the author's larger explanation.</p>
+ <p>Across the passage, the author uses a ${esc(m.structure)} structure and a ${esc(m.tone)} tone. A careful reader can infer that ${esc(m.inference)}. That inference is strongest when it is tied back to details that appear explicitly in the text.</p>`;
+}
+function readingQuestions(){
+ const m=readingMeta(), d=state.day;
+ const commonWrong=[
+   `The passage mainly lists facts about ${m.topic} without connecting them.`,
+   `The passage argues that one simple action can solve every problem related to ${m.topic}.`,
+   `The passage's main purpose is to entertain the reader with unrelated details.`
+ ];
+ const q=[];
+ if(d===1){
+   q.push(mcq("r1","Reading • Central idea","Which statement best expresses the central idea of the passage?",[m.main,...commonWrong],0,
+     ["Ask what idea is developed across most paragraphs, not just one detail.","Compare each choice with the final paragraph and at least two supporting details."],
+     `The central idea is: ${m.main}`));
+   q.push(mcq("r2","Reading • Evidence","Which detail most directly supports the central idea?",[m.s1,m.s2,"The title contains several words.","The passage has four paragraphs."],0,
+     ["Choose a statement that provides evidence, not a feature of the page.","Look for a detail that explains a real effect, reason, or example tied to the central idea."],
+     `The strongest choice is the concrete supporting detail: ${m.s1}`));
+   q.push(inputq("r3","Reading • Vocabulary",`Type the vocabulary word from the passage that means "${m.vocabMeaning}".`,m.vocab,[m.vocab],
+     ["Look in the third paragraph where the passage defines an important word.","The word begins with '"+m.vocab[0].toUpperCase()+"'."],
+     `The word is "${m.vocab}."`));
+   q.push(keywordq("r4","Reading • Central idea","In one sentence, state the central idea in your own words.",m.keywords,
+     ["Include both the topic and what the author wants you to understand about it.","Use at least two core ideas from the passage rather than copying one supporting detail."],
+     `A strong response should capture: ${m.main}`));
+ }else if(d===2){
+   q.push(mcq("r1","Reading • Inference","Which inference is best supported by the passage?",[m.inference,`The topic is unimportant to everyday life.`,`The author believes evidence is unnecessary.`,`Every person will respond to the issue in exactly the same way.`],0,
+     ["An inference must be supported by clues even if it is not stated word-for-word.","Connect the final paragraph with the supporting details in the middle of the passage."],
+     `Best-supported inference: ${m.inference}.`));
+   q.push(mcq("r2","Reading • Evidence","Which second detail would best combine with the first supporting detail to strengthen the author's explanation?",[m.s2,m.title,"The vocabulary word is italicized.","The passage contains punctuation."],0,
+     ["Look for another content detail, not a formatting feature.","Which choice explains another mechanism, example, or consequence related to the same central idea?"],
+     `The second supporting detail is: ${m.s2}`));
+   q.push(inputq("r3","Reading • Author / Structure","Type the tone word used to describe the passage.",m.tone,[m.tone],
+     ["Tone describes the author's attitude, not the topic.","The passage explicitly names this tone in the final paragraph."],
+     `The tone is ${m.tone}.`));
+   q.push(keywordq("r4","Reading • Evidence","Explain why the author's final inference is reasonable. Use evidence from the passage.",m.keywords,
+     ["Name the inference first, then connect it to a concrete supporting detail.","Use a 'because' sentence that cites at least one specific idea from the passage."],
+     `A strong answer connects "${m.inference}" to explicit details such as: ${m.s1}`));
+ }else if(d===3){
+   q.push(mcq("r1","Reading • Author / Structure","What is the author's primary purpose?",[m.purpose,"confuse","advertise a product","tell a joke"],0,
+     ["Ask what the reader is supposed to know, feel, or do after reading.","Look at whether the passage mainly explains, argues, instructs, or tells a story."],
+     `The primary purpose is to ${m.purpose}.`));
+   q.push(mcq("r2","Reading • Author / Structure","Which text structure best describes the passage?",[m.structure,"random list","question only","dialogue"],0,
+     ["Notice how ideas are organized from paragraph to paragraph.","Look for signal relationships such as causes, effects, sequence, comparison, or problem/solution."],
+     `The passage uses a ${m.structure} structure.`));
+   q.push(inputq("r3","Reading • Vocabulary",`Type the meaning of "${m.vocab}" in 2–8 words.`,m.vocabMeaning,[m.vocabMeaning.split(" ")[0],...m.vocabMeaning.split(" ").slice(1,3)],
+     ["Use the definition clue supplied in the passage.","Your answer can be shorter than the passage's definition if it preserves the same meaning."],
+     `"${m.vocab}" means ${m.vocabMeaning}.`));
+   q.push(keywordq("r4","Reading • Central idea","How does the text structure help develop the central idea?",[m.structure.split(" ")[0],...m.keywords.slice(0,2)],
+     ["Name the structure before explaining its effect.","Explain how that organization connects the evidence to the main point."],
+     `A strong response names the ${m.structure} structure and explains how it organizes evidence supporting the central idea.`));
+ }else if(d===4){
+   q.push(mcq("r1","Reading • Author / Structure","Which word best describes the author's tone?",[m.tone,"furious","sarcastic","careless"],0,
+     ["Tone comes from word choice and presentation.","Which choice fits the careful way the author explains the topic?"],
+     `The tone is ${m.tone}.`));
+   q.push(mcq("r2","Reading • Central idea","Which summary is most accurate?",[m.main, m.s1, `The passage focuses only on the definition of ${m.vocab}.`,`The passage says the topic has no meaningful consequences.`],0,
+     ["A summary must cover the whole passage.","Reject choices that mention only one paragraph or one example."],
+     `The best summary restates the central idea: ${m.main}`));
+   q.push(inputq("r3","Reading • Author / Structure","Type the passage's text structure.",m.structure,[m.structure],
+     ["Look at the relationships among ideas, not the number of paragraphs.","Use the exact structure phrase named in the final paragraph."],
+     `The structure is ${m.structure}.`));
+   q.push(keywordq("r4","Reading • Inference","What is one conclusion a careful reader can draw, and what detail supports it?",m.keywords,
+     ["Write one inference that goes beyond a directly stated sentence.","Then quote or paraphrase one detail that makes that inference reasonable."],
+     `One supported conclusion is that ${m.inference}.`));
+ }else{
+   q.push(keywordq("r1","Reading • Central idea","Weekly check: state the central idea without looking at your earlier answers.",m.keywords,
+     ["Think topic + what the author says about the topic.","Your answer should be broad enough to include all major paragraphs."],
+     `Target central idea: ${m.main}`));
+   q.push(mcq("r2","Reading • Evidence","Which evidence is strongest for the central idea?",[m.s3,m.title,"The passage uses an italic word.","The passage is written in English."],0,
+     ["Strong evidence is meaningful content, not formatting.","Choose the detail that helps explain how the idea works in practice or over time."],
+     `Strong evidence: ${m.s3}`));
+   q.push(inputq("r3","Reading • Author / Structure","Weekly check: type the author's primary purpose.",m.purpose,[m.purpose],
+     ["Ask why this text was created.","Use one word such as inform, entertain, instruct, or analyze."],
+     `The purpose is to ${m.purpose}.`));
+   q.push(mcq("r4","Reading • Inference","Which conclusion is best supported?",[m.inference,"No evidence is needed to understand the topic.","The passage proves every related issue has one cause.","The author rejects all alternative perspectives."],0,
+     ["Use details from at least two paragraphs.","Choose the conclusion that is cautious and directly supported."],
+     `Best conclusion: ${m.inference}.`));
+ }
+ return q;
+}
+function mcq(id,skill,prompt,choices,answerIndex,hints,explanation){return {id,skill,type:"mc",prompt,choices,answerIndex,hints,explanation}}
+function inputq(id,skill,prompt,answer,accept,hints,explanation){return {id,skill,type:"input",prompt,answer,accept,hints,explanation}}
+function keywordq(id,skill,prompt,keywords,hints,explanation){return {id,skill,type:"keywords",prompt,keywords,hints,explanation}}
+function readingLesson(){
+ const m=readingMeta(), c=current(), done=dayDone("reading");
+ return `<section class="card" id="readingLesson"><div class="lessonHead"><div><div class="kicker">Reading • 60 minutes ${done?"• Completed":""}</div><h2>${esc(m.title)}</h2><p class="muted">${esc(m.genre)} • ${esc(c.readingStandard)} • Focus: ${esc(c.readingFocus)}</p></div><span class="timepill">60 MIN</span></div>
+ <div class="grid2"><div><div class="strategy"><b>Main-Idea Method: T.E.S.T.</b><ol><li><b>T</b>opic: name the subject in a few words.</li><li><b>E</b>vidence: mark repeated or high-value details.</li><li><b>S</b>tatement: write what the author wants you to understand.</li><li><b>T</b>est it: make sure every major paragraph fits.</li></ol></div>
+ <h3 style="margin-top:16px">What to identify while reading</h3><div class="chips"><span class="chip">Central idea/theme</span><span class="chip">2–3 strongest details</span><span class="chip">Inference</span><span class="chip">Vocabulary in context</span><span class="chip">Purpose</span><span class="chip">Structure</span><span class="chip">Tone / viewpoint</span></div></div>
+ <div class="notice"><b>60-minute pacing</b><br><span class="muted">5 min strategy • 20 min close read/annotation • 10 min reread • 20 min questions • 5 min honors reflection</span><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><b>Honors reflection:</b> Identify one detail a weaker writer might have omitted and explain how its removal would change the passage.</div></div>
+ <h3 style="margin-top:18px">Included reading</h3><div class="passage">${buildPassage(m)}</div>
+ <h3 style="margin-top:18px">Practice • every question has exactly two hints</h3><div id="readingQs">${renderQuestionList("reading",readingQuestions())}</div>${lessonAICallout("reading")}</section>`;
+}
+function seeded(n){let x=Math.sin(n*999+state.week*37+state.day*17)*10000;return x-Math.floor(x)}
+function nrand(seed,min,max){return Math.floor(seeded(seed)*(max-min+1))+min}
+function mathMeta(){return current()}
+function mathInstruction(){
+ const c=current(), k=c.mathKind;
+ const map={
+  classify:{steps:["Identify whether the number can be written as a ratio of integers.","Recognize terminating/repeating decimals as rational.","Recognize non-perfect square roots as irrational.","Compare using decimal estimates or number-line position."],ex:"√49 = 7, so it is rational. √20 lies between 4 and 5 and is irrational."},
+  roots:{steps:["Find nearby perfect squares or cubes.","Locate the target between them.","Estimate the root using benchmarks.","Check by squaring or cubing the estimate."],ex:"√70 is between √64=8 and √81=9, so √70 is between 8 and 9."},
+  scientific:{steps:["Write each number as a value from 1 to less than 10 times a power of 10.","For multiplication, multiply coefficients and add exponents.","For division, divide coefficients and subtract exponents.","Renormalize the coefficient if needed."],ex:"(3×10⁴)(2×10³)=6×10⁷."},
+  expressions:{steps:["Distribute across parentheses.","Identify like terms.","Combine coefficients of like terms.","Check equivalence with a test value."],ex:"3(2x+4)-x = 6x+12-x = 5x+12."},
+  expressions2:{steps:["Apply distribution, including negative signs.","Remove parentheses carefully.","Combine all x-terms, then constants.","Check by substituting a simple value."],ex:"-2(3x-5)+4x = -6x+10+4x = -2x+10."},
+  equations:{steps:["Simplify each side if needed.","Undo addition/subtraction.","Undo multiplication/division.","Substitute the solution back into the original equation."],ex:"4x+7=31 → 4x=24 → x=6. Check: 4(6)+7=31."},
+  equations2:{steps:["Distribute and combine like terms.","Move variable terms to one side.","Move constants to the other side.","Divide by the remaining coefficient and check."],ex:"5x+2=3x+18 → 2x+2=18 → 2x=16 → x=8."},
+  inequalities:{steps:["Solve like an equation.","If multiplying or dividing by a negative, reverse the inequality sign.","Represent the result on a number line.","Test one value from the solution set."],ex:"-2x+3>11 → -2x>8 → x<-4."},
+  functions:{steps:["Identify each input x and its output y.","A function gives each input exactly one output.","Use tables, mappings, or ordered pairs to inspect repeats.","Interpret the relationship in context."],ex:"{(1,3),(2,5),(3,5)} is a function because no x-value has two outputs."},
+  slope:{steps:["Choose two points.","Compute change in y.","Compute change in x.","Divide: slope = Δy/Δx, then interpret the rate."],ex:"From (2,5) to (6,13): slope=(13-5)/(6-2)=8/4=2."},
+  linear:{steps:["Find the slope m.","Use a point to solve for b in y=mx+b.","Write the equation.","Check another point."],ex:"Slope 3 through (2,7): 7=3(2)+b, so b=1 and y=3x+1."},
+  linearcompare:{steps:["Find the rate of change for each representation.","Find the initial value for each.","Compare rates first, then starting values.","State what the comparison means in context."],ex:"Plan A y=4x+10 grows faster than Plan B y=3x+18, but Plan B starts higher."},
+  transform:{steps:["Write the original coordinate.","Apply the transformation rule.","Plot/check the image coordinate.","Verify distance/angle properties are preserved for rigid motions."],ex:"Translate (3,-2) by ⟨-4,5⟩ → (-1,3)."},
+  similarity:{steps:["Identify corresponding sides/angles.","Find the scale factor.","Multiply or divide corresponding lengths consistently.","Check proportionality."],ex:"If 6 corresponds to 9, scale factor = 9/6=1.5."},
+  pythag:{steps:["Identify the right triangle.","Label legs a,b and hypotenuse c.","Use a²+b²=c².","Solve for the unknown and check reasonableness."],ex:"Legs 6 and 8: c²=36+64=100, so c=10."},
+  distance:{steps:["Find horizontal and vertical changes.","Treat those changes as legs of a right triangle.","Use the Pythagorean theorem.","State the distance with units."],ex:"Between (1,2) and (4,6): Δx=3, Δy=4, distance=5."},
+  volume:{steps:["Identify the solid and relevant dimensions.","Choose the correct formula.","Substitute values with units.","Compute and label cubic units; estimate for reasonableness."],ex:"Cylinder: V=πr²h. If r=3,h=5, V=45π cubic units."},
+  probability:{steps:["List or count equally likely outcomes.","Identify favorable outcomes.","Use P=favorable/total.","For multi-stage events, organize with a table/tree and combine probabilities appropriately."],ex:"Rolling an even number on a fair die: 3 favorable outcomes out of 6, so P=1/2."},
+  boxplot:{steps:["Identify median, quartiles, minimum, maximum.","Compute/compare IQR = Q3-Q1.","Compare centers and spreads.","Write a contextual conclusion."],ex:"If Q1=12 and Q3=20, IQR=8."},
+  scatter:{steps:["Identify the two variables.","Look for direction: positive, negative, or none.","Describe strength and unusual points.","Do not claim causation from association alone."],ex:"Points rising left-to-right show positive association."},
+  bestfit:{steps:["Describe the overall trend.","Choose a line that balances points above and below.","Use two points on the line to estimate slope/equation.","Predict only within a reasonable range and describe uncertainty."],ex:"A trend line y≈2x+5 predicts about 25 when x=10."},
+  mixedalgebra:{steps:["Classify the task: simplify, solve, graph, or compare.","Choose the matching algebra tool.","Show equivalent steps.","Check in the original representation."],ex:"For 2(3x-1)=16, distribute → 6x-2=16 → 6x=18 → x=3."},
+  mixedquant:{steps:["Identify the strand and needed representation.","Estimate first.","Apply the relevant number/geometry/statistics relationship.","Interpret the result in context."],ex:"For distance on a grid, use coordinate changes as legs and apply the Pythagorean theorem."},
+  review:{steps:["Identify the SOL strand before solving.","Select an efficient representation.","Solve with written justification.","Check using a second method when possible."],ex:"Cumulative review mixes algebra, number sense, geometry, and statistics."}
+ };
+ return map[k]||map.review;
+}
+function mathQuestions(){
+ const c=current(), k=c.mathKind, t=tier(), hard=t==="Honors+"?2:t==="Foundation"?0:1;
+ let a=nrand(1,2+hard,6+hard), b=nrand(2,3,9), d=nrand(3,2,7);
+ const q=[];
+ const add=(x)=>q.push(x);
+ if(k==="classify"){
+   const n=[2,3,5,6,7,8,10,11,12,13][nrand(4,0,9)];
+   add(mcq("m1",c.mathStandard,`Classify √${n}.`,["irrational","rational","integer only","whole number only"],0,["Is "+n+" a perfect square?","A square root of a non-perfect square cannot be written as a terminating or repeating rational value."],`√${n} is irrational because ${n} is not a perfect square.`));
+   add(inputq("m2",c.mathStandard,"Enter √144.","12",["12"],["Find the positive number whose square is 144.","12 × 12 = 144."],"√144 = 12."));
+   add(mcq("m3",c.mathStandard,"Which is greatest?",["√50","7","6.9","6.95"],0,["Estimate √50 using √49.","√50 is slightly greater than 7."],"√50 is slightly greater than 7, so it is greatest."));
+   add(inputq("m4",c.mathStandard,"Write 0.375 as a fraction in simplest form.","3/8",["3/8","0.375"],["0.375 = 375/1000.","Simplify 375/1000 by dividing numerator and denominator by 125."],"0.375 = 3/8."));
+ }else if(k==="roots"){
+   add(inputq("m1",c.mathStandard,"Estimate √70 to the nearest tenth.","8.4",["8.4"],["√64=8 and √81=9.","8.4² = 70.56, which is close to 70."],"√70 ≈ 8.4."));
+   add(mcq("m2",c.mathStandard,"Between which consecutive integers does √115 lie?",["10 and 11","9 and 10","11 and 12","12 and 13"],0,["Find nearby perfect squares.","100 < 115 < 121."],"√115 lies between 10 and 11."));
+   add(inputq("m3",c.mathStandard,"Enter ∛216.","6",["6"],["Think of a number multiplied by itself three times.","6×6×6=216."],"∛216=6."));
+   add(mcq("m4",c.mathStandard,"Which is closest to √30?",["5.5","4.2","6.8","15"],0,["√25=5 and √36=6.","√30 is a little less than the midpoint between 5 and 6."],"√30≈5.48, so 5.5 is closest."));
+ }else if(k==="scientific"){
+   add(inputq("m1",c.mathStandard,"Compute (3×10^4)(2×10^3). Enter in scientific notation.","6×10^7",["6x10^7","6×10^7","6e7"],["Multiply the coefficients 3 and 2.","Add the exponents 4 and 3."],"The product is 6×10^7."));
+   add(mcq("m2",c.mathStandard,"Which is 0.00052 in scientific notation?",["5.2×10^-4","5.2×10^4","52×10^-4","0.52×10^-3"],0,["Move the decimal so the coefficient is between 1 and 10.","You move 4 places to the right, so the exponent is -4."],"0.00052 = 5.2×10^-4."));
+   add(inputq("m3",c.mathStandard,"Compute (8×10^6) ÷ (2×10^2).","4×10^4",["4x10^4","4×10^4","4e4"],["Divide 8 by 2.","Subtract exponents: 6-2."],"The quotient is 4×10^4."));
+   add(mcq("m4",c.mathStandard,"Which is larger?",["7.1×10^8","6.9×10^9","They are equal","Cannot tell"],1,["Compare powers of 10 first.","10^9 is ten times the scale of 10^8."],"6.9×10^9 is larger."));
+ }else if(k==="expressions"||k==="expressions2"){
+   const neg=k==="expressions2";
+   add(inputq("m1",c.mathStandard,neg?"Simplify: -2(3x-5)+4x. Enter as ax+b.":"Simplify: 3(2x+4)-x. Enter as ax+b.",neg?"-2x+10":"5x+12",[neg?"-2x+10":"5x+12"],["Distribute first.","Then combine the x-terms."],neg?"-6x+10+4x = -2x+10.":"6x+12-x = 5x+12."));
+   add(mcq("m2",c.mathStandard,"Which expression is equivalent to 4(x+3)+2x?",["6x+12","6x+3","4x+6","8x+12"],0,["Distribute the 4.","Combine 4x and 2x."],"4x+12+2x = 6x+12."));
+   add(inputq("m3",c.mathStandard,"Simplify: 7x - 3 + 2x + 8.","9x+5",["9x+5"],["Combine like variable terms.","Combine constants -3 and 8."],"7x+2x=9x and -3+8=5, so 9x+5."));
+   add(mcq("m4",c.mathStandard,"If x=2, what is the value of 5x+12?",["22","19","17","34"],0,["Substitute 2 for x.","5(2)+12 = 10+12."],"The value is 22."));
+ }else if(k==="equations"||k==="equations2"){
+   let aa=hard?5:3, bb=hard?7:4, sol=hard?6:5, cc=aa*sol+bb;
+   add(inputq("m1",c.mathStandard,`Solve: ${aa}x + ${bb} = ${cc}.`,` ${sol}`.trim(),[String(sol)],["Undo the added constant first.",`Subtract ${bb}, then divide by ${aa}.`],`x=${sol}.`));
+   add(mcq("m2",c.mathStandard,"Solve: 5x + 2 = 3x + 18.",["8","10","-8","4"],0,["Move the 3x term to the left.","2x+2=18, then isolate 2x."],"2x=16, so x=8."));
+   add(inputq("m3",c.mathStandard,"Solve: 2(3x-1)=16.","3",["3"],["Distribute or divide both sides by 2 first.","6x-2=16 → 6x=18."],"x=3."));
+   add(mcq("m4",c.mathStandard,"Which value checks the equation 4(x-2)=20?",["7","6","5","8"],0,["Divide both sides by 4.","x-2=5."],"x=7."));
+ }else if(k==="inequalities"){
+   add(inputq("m1",c.mathStandard,"Solve: 3x - 5 < 13. Enter like x<6.","x<6",["x<6"],["Add 5 to both sides.","3x<18, then divide by 3."],"x<6."));
+   add(mcq("m2",c.mathStandard,"Solve: -2x + 3 > 11.",["x < -4","x > -4","x < 4","x > 4"],0,["Subtract 3 first.","When dividing by -2, reverse the inequality sign."],"x<-4."));
+   add(inputq("m3",c.mathStandard,"Solve: 5x + 10 ≥ 35.","x>=5",["x>=5","x≥5"],["Subtract 10.","5x≥25, then divide by 5."],"x≥5."));
+   add(mcq("m4",c.mathStandard,"Which value satisfies x < 6?",["5.9","6","7","10"],0,["The boundary value 6 is not included.","Choose a value strictly less than 6."],"5.9 satisfies x<6."));
+ }else if(k==="functions"){
+   add(mcq("m1",c.mathStandard,"Which relation is a function?",["{(1,2),(2,2),(3,4)}","{(1,2),(1,5),(3,4)}","{(2,1),(2,3),(2,5)}","{(4,1),(4,1),(4,2)}"],0,["Check repeated x-values.","A repeated y-value is allowed; a single x with two different y-values is not."],"The first relation is a function."));
+   add(inputq("m2",c.mathStandard,"For y=3x+1, enter y when x=4.","13",["13"],["Substitute 4 for x.","3(4)+1."],"y=13."));
+   add(mcq("m3",c.mathStandard,"A table has x: 1,2,3 and y: 5,8,11. What is the constant rate of change?",["3","5","8","11"],0,["Compare consecutive y-values.","8-5 and 11-8 are both 3."],"The rate of change is 3."));
+   add(inputq("m4",c.mathStandard,"If f(x)=2x-7, enter f(10).","13",["13"],["Replace x with 10.","20-7=13."],"f(10)=13."));
+ }else if(k==="slope"){
+   add(inputq("m1",c.mathStandard,"Find the slope through (2,5) and (6,13).","2",["2"],["Compute change in y: 13-5.","Compute change in x: 6-2, then divide."],"Slope = 8/4 = 2."));
+   add(mcq("m2",c.mathStandard,"A line falls 6 units while moving right 3 units. Its slope is:",["-2","2","-3","3"],0,["Falling means negative change in y.","-6/3=-2."],"Slope=-2."));
+   add(inputq("m3",c.mathStandard,"From a table, y increases by 12 when x increases by 4. Enter slope.","3",["3"],["Slope is Δy/Δx.","12/4."],"Slope=3."));
+   add(mcq("m4",c.mathStandard,"What does a slope of 5 mean in context?",["y increases 5 for each 1 increase in x","x increases 5 for each 1 increase in y","the line starts at 5","the variables are unrelated"],0,["Slope is a rate of change.","Read it as change in y per 1 unit of x."],"y increases by 5 for each 1-unit increase in x."));
+ }else if(k==="linear"||k==="linearcompare"){
+   add(inputq("m1",c.mathStandard,"A line has slope 3 and passes through (2,7). Enter its equation as y=mx+b.","y=3x+1",["y=3x+1"],["Start with y=3x+b.","Use (2,7): 7=6+b."],"y=3x+1."));
+   add(mcq("m2",c.mathStandard,"For y=-2x+9, what is the y-intercept?",["9","-2","2","-9"],0,["In y=mx+b, b is the y-intercept.","Here b=9."],"The y-intercept is 9."));
+   add(inputq("m3",c.mathStandard,"Plan A is y=4x+10. Enter its rate of change.","4",["4"],["The coefficient of x is the rate.","In y=mx+b, m is slope."],"Rate of change=4."));
+   add(mcq("m4",c.mathStandard,"Plan A y=4x+10 and Plan B y=3x+18. Which grows faster?",["Plan A","Plan B","Same rate","Cannot determine"],0,["Compare slopes.","4 is greater than 3."],"Plan A grows faster."));
+ }else if(k==="transform"){
+   add(inputq("m1",c.mathStandard,"Translate (3,-2) by <-4,5>. Enter as (x,y).","(-1,3)",["(-1,3)"],["Add -4 to x.","Add 5 to y."],"The image is (-1,3)."));
+   add(mcq("m2",c.mathStandard,"Reflect (4,-1) across the y-axis.",["(-4,-1)","(4,1)","(-4,1)","(1,-4)"],0,["A y-axis reflection changes the sign of x.","Keep y unchanged."],"(-4,-1)."));
+   add(inputq("m3",c.mathStandard,"Rotate (2,5) 180° about the origin.","(-2,-5)",["(-2,-5)"],["A 180° rotation changes both signs.","(x,y)→(-x,-y)."],"(-2,-5)."));
+   add(mcq("m4",c.mathStandard,"Which property is preserved by a rigid transformation?",["distance","area only sometimes","slope only sometimes","orientation always"],0,["Rigid transformations keep shape and size.","Distances between corresponding points stay the same."],"Distance is preserved."));
+ }else if(k==="similarity"){
+   add(inputq("m1",c.mathStandard,"A side of 6 corresponds to 9. Enter the scale factor from the first figure to the second.","1.5",["1.5","3/2"],["Scale factor = new/original.","9/6 simplifies to 3/2."],"Scale factor=1.5."));
+   add(mcq("m2",c.mathStandard,"If two triangles are similar, corresponding angles are:",["congruent","always doubled","unrelated","supplementary"],0,["Similarity preserves angle measures.","Only side lengths are scaled."],"Corresponding angles are congruent."));
+   add(inputq("m3",c.mathStandard,"A 10-unit side is enlarged by scale factor 1.8. Enter new length.","18",["18"],["Multiply original length by scale factor.","10×1.8."],"New length=18."));
+   add(mcq("m4",c.mathStandard,"Scale factor 1 means figures are:",["congruent","never similar","twice as large","rotated only"],0,["All lengths remain unchanged.","Similarity with scale 1 preserves size."],"They are congruent."));
+ }else if(k==="pythag"||k==="distance"){
+   add(inputq("m1",c.mathStandard,"A right triangle has legs 6 and 8. Enter the hypotenuse.","10",["10"],["Use 6²+8²=c².","36+64=100."],"c=10."));
+   add(mcq("m2",c.mathStandard,"Which set can form a right triangle?",["5,12,13","5,6,7","4,5,8","2,3,4"],0,["Test a²+b²=c².","25+144=169."],"5,12,13 is a right-triangle set."));
+   add(inputq("m3",c.mathStandard,"Find the distance between (1,2) and (4,6).","5",["5"],["Horizontal change=3 and vertical change=4.","Use √(3²+4²)."],"Distance=5."));
+   add(mcq("m4",c.mathStandard,"A ladder reaches 12 ft up a wall and its base is 5 ft from the wall. Ladder length?",["13","17","7","25"],0,["The wall and ground form perpendicular legs.","5²+12²=169."],"The ladder is 13 ft."));
+ }else if(k==="volume"){
+   add(inputq("m1",c.mathStandard,"Cylinder with r=3 and h=5: enter volume in terms of π.","45π",["45pi","45π"],["Use V=πr²h.","3²×5=45."],"V=45π."));
+   add(mcq("m2",c.mathStandard,"A rectangular prism 4×5×6 has volume:",["120","60","30","15"],0,["Use length×width×height.","4×5×6."],"Volume=120 cubic units."));
+   add(inputq("m3",c.mathStandard,"A cube has side 4. Enter volume.","64",["64"],["Use s³.","4×4×4."],"Volume=64."));
+   add(mcq("m4",c.mathStandard,"Volume is measured in:",["cubic units","square units","linear units","degrees"],0,["Volume counts 3D space.","Three dimensions produce cubic units."],"Volume uses cubic units."));
+ }else if(k==="probability"){
+   add(inputq("m1",c.mathStandard,"Fair die: probability of an even number. Enter fraction.","1/2",["1/2","0.5"],["Even outcomes are 2,4,6.","3 favorable out of 6."],"P=3/6=1/2."));
+   add(mcq("m2",c.mathStandard,"Flip a fair coin twice. Probability of two heads?",["1/4","1/2","3/4","1"],0,["List HH, HT, TH, TT.","Only HH works."],"P=1/4."));
+   add(inputq("m3",c.mathStandard,"Bag: 3 red, 2 blue, 5 green. Probability of blue.","1/5",["1/5","0.2"],["Count total objects.","2 blue out of 10 total."],"P=2/10=1/5."));
+   add(mcq("m4",c.mathStandard,"If events are independent, knowing the first result:",["does not change the probability of the second","guarantees the second","makes the second impossible","always doubles probability"],0,["Think about what independence means.","Independent events do not affect each other's probabilities."],"The second probability is unchanged."));
+ }else if(k==="boxplot"){
+   add(inputq("m1",c.mathStandard,"If Q1=12 and Q3=20, enter the IQR.","8",["8"],["IQR=Q3-Q1.","20-12."],"IQR=8."));
+   add(mcq("m2",c.mathStandard,"Which statistic marks the center line of a boxplot?",["median","mean","mode","range"],0,["A boxplot is based on the five-number summary.","The middle of the ordered data is Q2."],"The center line is the median."));
+   add(inputq("m3",c.mathStandard,"Data: 2,4,6,8,10. Enter median.","6",["6"],["Order the data first.","The middle value is 6."],"Median=6."));
+   add(mcq("m4",c.mathStandard,"A larger IQR means the middle 50% is:",["more spread out","less spread out","identical","always skewed"],0,["IQR measures spread.","A larger distance from Q1 to Q3 means greater spread."],"The middle 50% is more spread out."));
+ }else if(k==="scatter"||k==="bestfit"){
+   add(mcq("m1",c.mathStandard,"Points generally rise from left to right. Association?",["positive","negative","none","causal"],0,["Look at direction.","As x increases, y tends to increase."],"Positive association."));
+   add(inputq("m2",c.mathStandard,"Trend line y=2x+5. Predict y when x=10.","25",["25"],["Substitute 10 for x.","2(10)+5."],"Prediction=25."));
+   add(mcq("m3",c.mathStandard,"A strong association in a scatterplot proves causation.",["False","True","Only with many points","Only if positive"],0,["Association and causation are different claims.","A third variable could influence both."],"False."));
+   add(inputq("m4",c.mathStandard,"Trend line passes through (0,4) and (5,14). Enter slope.","2",["2"],["Compute (14-4)/(5-0).","10/5."],"Slope=2."));
+ }else{
+   add(inputq("m1",c.mathStandard,"Solve: 4x+7=31.","6",["6"],["Subtract 7.","Divide 24 by 4."],"x=6."));
+   add(mcq("m2",c.mathStandard,"Classify √18.",["irrational","rational","integer","whole"],0,["18 is not a perfect square.","Non-perfect square roots are irrational."],"√18 is irrational."));
+   add(inputq("m3",c.mathStandard,"Find slope through (1,4) and (3,10).","3",["3"],["Δy=6.","Δx=2."],"Slope=3."));
+   add(mcq("m4",c.mathStandard,"If Q1=7 and Q3=15, IQR?",["8","22","7","15"],0,["IQR=Q3-Q1.","15-7."],"IQR=8."));
+ }
+ if(t==="Honors+"){
+   add(keywordq("m5",c.mathStandard,`Honors justification: explain how you would check one answer from today's ${c.mathFocus} lesson.`,["check","substitute","estimate","verify"],["Name a second method or a substitution/estimate check.","State what result would confirm your original answer."],"A strong honors response verifies the answer with an independent check."));
+ }
+ return q;
+}
+function mathLesson(){
+ const c=current(), ins=mathInstruction(), done=dayDone("math");
+ return `<section class="card" id="mathLesson" style="margin-top:18px"><div class="lessonHead"><div><div class="kicker">Mathematics • 60 minutes ${done?"• Completed":""}</div><h2>${esc(c.mathFocus)}</h2><p class="muted">${esc(c.mathStandard)} • ${esc(c.mathGoal)} • Adaptive tier: <b>${tier()}</b></p></div><span class="timepill">60 MIN</span></div>
+ <div class="grid2"><div><h3>How to solve it — step by step</h3>${ins.steps.map(s=>`<div class="step">${esc(s)}</div>`).join("")}</div><div class="notice"><b>Worked example</b><p>${esc(ins.ex)}</p><b>60-minute pacing</b><p class="muted">5 min warm-up • 10 min mini-lesson • 10 min worked example • 20 min guided/independent practice • 10 min honors reasoning • 5 min exit check</p></div></div>
+ <h3 style="margin-top:18px">Practice • multiple choice + typed input</h3><div id="mathQs">${renderQuestionList("math",mathQuestions())}</div>${lessonAICallout("math")}</section>`;
+}
+function renderQuestionList(subject,qs){
+ return qs.map((q,i)=>{
+   const k=answerKey(subject,q.id), prior=state.answers[k], hu=state.hintUse[k]||0;
+   let body="";
+   if(q.type==="mc"){
+     body=q.choices.map((c,ix)=>`<button class="choice" id="${k}-c${ix}" onclick="selectChoice('${subject}','${q.id}',${ix})">${String.fromCharCode(65+ix)}. ${esc(c)}</button>`).join("");
+   }else{
+     body=`<div class="answerRow"><input id="${k}-input" placeholder="Type your answer" aria-label="Answer to question ${i+1}"><button class="btn primary" onclick="checkInput('${subject}','${q.id}')">Check</button></div>`;
+   }
+   return `<div class="question" id="${k}"><div class="kicker">${esc(q.skill)} • ${q.type==="mc"?"Multiple Choice":"Input Response"}</div><h3>${i+1}. ${esc(q.prompt)}</h3>${body}
+   <div class="actions"><button class="btn" onclick="showHint('${subject}','${q.id}')">Hint ${Math.min(hu+1,2)} of 2</button></div>
+   <div id="${k}-hints">${hu?Array.from({length:hu},(_,j)=>`<div class="hintbox"><b>Hint ${j+1}:</b> ${esc(q.hints[j])}</div>`).join(""):""}</div>
+   <div id="${k}-fb">${prior?`<div class="feedback ${prior.correct?"good":"bad"}">${prior.correct?"✓ Correct":"Review needed"} • Hints used: ${prior.hints}</div>`:""}</div></div>`;
+ }).join("");
+}
+function getQuestion(subject,id){return (subject==="reading"?readingQuestions():mathQuestions()).find(q=>q.id===id)}
+function selectChoice(subject,id,ix){
+ const q=getQuestion(subject,id), k=answerKey(subject,id);
+ document.querySelectorAll(`#${CSS.escape(k)} .choice`).forEach(x=>x.classList.remove("selected"));
+ document.getElementById(`${k}-c${ix}`).classList.add("selected");
+ const ok=ix===q.answerIndex, h=state.hintUse[k]||0; record(subject,id,q.skill,ok,h);
+ document.getElementById(`${k}-fb`).innerHTML=`<div class="feedback ${ok?"good":"bad"}"><b>${ok?"Correct":"Not yet"}.</b> ${esc(ok?q.explanation:"Use the evidence/steps and try again. "+q.explanation)}</div>`;
+ if(ok)refreshReportMetrics();
+}
+function norm(s){return String(s||"").toLowerCase().replace(/[×·]/g,"x").replace(/\s+/g,"").replace(/[–—]/g,"-")}
+function checkInput(subject,id){
+ const q=getQuestion(subject,id), k=answerKey(subject,id), val=document.getElementById(`${k}-input`).value.trim();
+ let ok=false;
+ if(q.type==="input"){
+   const accepts=q.accept||[q.answer];
+   ok=accepts.some(a=>norm(val)===norm(a));
+   if(!ok && q.answer && !isNaN(Number(q.answer)) && !isNaN(Number(val))) ok=Math.abs(Number(q.answer)-Number(val))<0.011;
+ } else {
+   const words=q.keywords||[];
+   const low=val.toLowerCase();
+   ok=words.filter(w=>low.includes(String(w).toLowerCase().split(" ")[0])).length>=Math.min(2,words.length);
+ }
+ const h=state.hintUse[k]||0; record(subject,id,q.skill,ok,h);
+ document.getElementById(`${k}-fb`).innerHTML=`<div class="feedback ${ok?"good":"bad"}"><b>${ok?"Accepted":"Revise and try again"}.</b> ${esc(ok?q.explanation:"Use both the prompt and text/steps. "+q.explanation)}</div>`;
+}
+function showHint(subject,id){
+ const q=getQuestion(subject,id), k=answerKey(subject,id), used=state.hintUse[k]||0;
+ if(used>=2)return;
+ state.hintUse[k]=used+1;save();
+ document.getElementById(`${k}-hints`).innerHTML=Array.from({length:used+1},(_,j)=>`<div class="hintbox"><b>Hint ${j+1}:</b> ${esc(q.hints[j])}</div>`).join("");
+ renderNavOnly();
+}
+function renderNavOnly(){nav()}
+
+function brandRibbon(){return `<div class="brandRibbon"><div><b>Y.E.AH Foundation</b><br><small>Educate • Empower • Inspire • Elevate — Building Better Futures, One Youth at a Time.</small></div><img src="assets/yeah-foundation-logo.png" alt="Y.E.AH Foundation logo"></div>`}
+function aiDashboardCallout(){
+ return `<div class="card aiCallout" style="margin-bottom:18px"><div class="aiTitle"><div class="aiBadge">AI</div><div><div class="kicker">Jae AI Study Coach</div><h2 style="margin:2px 0">Help without skipping the learning</h2></div></div><p class="muted">The coach automatically uses Week ${state.week}, ${DAYS[state.day-1]}, your current Virginia SOL skills, adaptive tier, and recent errors. Online resources are restricted to approved educational domains.</p><div class="aiQuick"><button class="btn primary" onclick="openAITutor('math','hint')">Help with today's math</button><button class="btn" onclick="openAITutor('reading','explain')">Help with today's reading</button><button class="btn" onclick="openAITutor('${state.aiSubject||'math'}','resource')">Find learning resources</button></div></div>`;
+}
+function lessonAICallout(subject){
+ const label=subject==='reading'?'Reading':'Math';
+ return `<div class="aiCallout"><div class="aiTitle"><div class="aiBadge">AI</div><div><b>Need help with this ${label} lesson?</b><div class="muted" style="font-size:13px">Jae Study Coach knows the current skill and is instructed to coach before giving answers.</div></div></div><div class="aiQuick"><button class="btn" onclick="openAITutor('${subject}','hint')">Give me a hint</button><button class="btn" onclick="openAITutor('${subject}','mistake')">Explain my mistake</button><button class="btn" onclick="openAITutor('${subject}','explain')">Explain differently</button><button class="btn" onclick="openAITutor('${subject}','resource')">Find educational resources</button><button class="btn" onclick="openAITutor('${subject}','practice')">Practice this skill</button></div></div>`;
+}
+function openAITutor(subject='math',mode='hint'){
+ state.aiSubject=subject; state.aiMode=mode; state.view='ai'; save(); render(); setTimeout(()=>checkAIStatus(),50);
+}
+function currentSkill(subject){
+ const c=current(); return subject==='reading'?c.readingFocus:c.mathFocus;
+}
+function latestIncorrect(subject){
+ const entries=Object.entries(state.answers).map(([k,v])=>({k,...v})).filter(x=>x.week===state.week&&x.day===state.day&&x.subject===subject&&!x.correct);
+ if(!entries.length)return null;
+ const e=entries[entries.length-1]; const qid=e.k.split('-').pop(); const q=(subject==='reading'?readingQuestions():mathQuestions()).find(x=>x.id===qid);
+ return q?{prompt:q.prompt,skill:q.skill}:null;
+}
+function tutorContext(subject){
+ const c=current(), wrong=latestIncorrect(subject), m=readingMeta(), ins=mathInstruction();
+ return {
+   grade:"8 Honors",state:"Virginia",week:state.week,day:DAYS[state.day-1],subject,
+   adaptiveTier:tier(),standard:subject==='reading'?c.readingStandard:c.mathStandard,
+   skill:subject==='reading'?c.readingFocus:c.mathFocus,
+   learningGoal:subject==='reading'?`Analyze ${c.readingFocus} in ${m.title}`:c.mathGoal,
+   currentLesson:subject==='reading'?{title:m.title,genre:m.genre,centralIdea:m.main,vocabulary:m.vocab}:{title:c.mathFocus,workedExample:ins.ex,steps:ins.steps},
+   recentIncorrect:wrong,
+   activeAssessment:true
+ };
+}
+function modeLabel(mode){return ({hint:"Give me a hint",mistake:"Explain my mistake",explain:"Explain this differently",resource:"Find educational resources",practice:"Practice this skill"})[mode]||"Ask the coach"}
+function aiTutorView(){
+ const subject=state.aiSubject||'math', c=current(), skill=currentSkill(subject);
+ return `<div class="card foundationHero"><div class="lessonHead"><div><div class="kicker">Y.E.AH Foundation • AI Academic Support</div><h1>Jae AI Study Coach</h1><p class="muted">Coaching for the exact lesson the student is working on. The Cloudflare AI tutor is connected to a curated library of approved educational resources only. It does not send students to unrestricted web search results.</p></div><img src="assets/yeah-foundation-logo.png" alt="Y.E.AH Foundation" style="width:110px;height:110px;object-fit:contain;z-index:1"></div></div>
+ <div class="aiLayout" style="margin-top:16px"><div class="aiPanel"><div class="kicker">Current Learning Context</div><h2>${subject==='reading'?'Reading':'Mathematics'}</h2><div class="chips"><span class="chip">Week ${state.week}</span><span class="chip">${esc(DAYS[state.day-1])}</span><span class="chip">${esc(tier())}</span></div><p><b>SOL:</b> ${esc(subject==='reading'?c.readingStandard:c.mathStandard)}</p><p><b>Skill:</b> ${esc(skill)}</p>
+ <label>Subject</label><select class="field" id="aiSubject" onchange="state.aiSubject=this.value;save();render();setTimeout(checkAIStatus,50)"><option value="reading" ${subject==='reading'?'selected':''}>Reading</option><option value="math" ${subject==='math'?'selected':''}>Mathematics</option></select>
+ <label>How should the coach help?</label><select class="field" id="aiMode">${['hint','mistake','explain','resource','practice'].map(m=>`<option value="${m}" ${state.aiMode===m?'selected':''}>${modeLabel(m)}</option>`).join('')}</select>
+ <label>Student question (optional)</label><textarea class="field aiInput" id="aiMessage" placeholder="Example: I understand the first step but I do not know what to do next."></textarea>
+ <div class="actions"><button class="btn primary" id="askCoachBtn" onclick="askAITutor()">Ask Jae Study Coach</button><span id="aiStatus" class="status"><span class="statusDot"></span>Checking AI connection…</span></div>
+ <details style="margin-top:14px"><summary>Approved educational websites</summary><div class="domainList" style="margin-top:9px">${APPROVED_DOMAINS.map(x=>`<span class="domain">${esc(x)}</span>`).join('')}</div></details>
+ <p class="aiLog">No OpenAI API key is required in this Cloudflare edition. When deployed with the included Workers AI binding, Jae Study Coach runs securely on Cloudflare and uses only the approved resource library.</p></div>
+ <div class="aiPanel"><div class="kicker">Coach Response</div><div id="aiResponse" class="aiResponse">${renderLastTutorResponse(subject)}</div></div></div>`;
+}
+function renderLastTutorResponse(subject){
+ const last=[...state.tutorHistory].reverse().find(x=>x.subject===subject);
+ if(!last)return `<div class="aiEmpty"><div><div class="aiBadge" style="margin:auto auto 10px">AI</div><b>Choose a coaching action.</b><p>I can reteach the concept, analyze a recent mistake, give the next step, generate new practice, or locate approved educational resources.</p></div></div>`;
+ return tutorResponseHTML(last.response,last.backend);
+}
+async function checkAIStatus(){
+ const el=document.getElementById('aiStatus'); if(!el)return;
+ try{const r=await fetch('/api/health',{cache:'no-store'}); if(!r.ok)throw 0; const j=await r.json(); if(j.aiConfigured){el.className='status online';el.innerHTML='<span class="statusDot"></span>Cloudflare AI connected';}else{el.className='status fallback';el.innerHTML='<span class="statusDot"></span>AI binding not active';}}
+ catch(e){el.className='status fallback';el.innerHTML='<span class="statusDot"></span>Offline preview • deploy to Cloudflare for live AI';}
+}
+async function askAITutor(){
+ const subject=document.getElementById('aiSubject')?.value||state.aiSubject||'math';
+ const mode=document.getElementById('aiMode')?.value||state.aiMode||'hint';
+ const message=document.getElementById('aiMessage')?.value.trim()||modeLabel(mode);
+ state.aiSubject=subject; state.aiMode=mode; save();
+ const box=document.getElementById('aiResponse'),btn=document.getElementById('askCoachBtn'); btn.disabled=true; btn.textContent='Coaching…';
+ box.innerHTML='<div class="aiEmpty"><div><b>Building a lesson-specific response…</b><p>Checking the current SOL skill and approved educational resources.</p></div></div>';
+ let response,backend='curated';
+ try{
+   const r=await fetch('/api/tutor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,message,context:tutorContext(subject)})});
+   if(!r.ok)throw new Error('AI backend unavailable'); response=await r.json(); backend='live-ai';
+ }catch(e){response=localCoach(subject,mode,message); backend='curated';}
+ const session={when:new Date().toISOString(),week:state.week,day:state.day,subject,skill:currentSkill(subject),mode,backend};
+ state.aiSessions.push(session); state.tutorHistory.push({...session,response}); if(state.tutorHistory.length>40)state.tutorHistory=state.tutorHistory.slice(-40); save();
+ box.innerHTML=tutorResponseHTML(response,backend); btn.disabled=false; btn.textContent='Ask Jae Study Coach'; checkAIStatus();
+}
+function tutorResponseHTML(r,backend){
+ const resources=(r.resources||[]).filter(x=>safeEducationalUrl(x.url));
+ return `<div class="lessonHead"><div><div class="kicker">${backend==='live-ai'?'Cloudflare AI Coach':'Curated Study Coach'}</div><h2>${esc(r.title||'Study Coach')}</h2></div><span class="status ${backend==='live-ai'?'online':'fallback'}"><span class="statusDot"></span>${backend==='live-ai'?'AI':'Curated'}</span></div><p>${esc(r.coach_message||'')}</p>${r.steps?.length?`<ol class="aiSteps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${r.check_for_understanding?`<div class="strategy"><b>Check for understanding</b><p>${esc(r.check_for_understanding)}</p></div>`:''}${r.practice_question?`<div class="notice" style="margin-top:10px"><b>Try this next</b><p>${esc(r.practice_question)}</p></div>`:''}<h3 style="margin-top:16px">Approved learning resources</h3>${resources.length?resources.map(x=>`<a class="resourceLink" href="${esc(x.url)}" target="_blank" rel="noopener" onclick="logResourceOpen('${encodeURIComponent(x.url)}','${encodeURIComponent(x.title||'Resource')}')"><b>${esc(x.title||new URL(x.url).hostname)}</b><small>${esc(x.why||'Approved educational resource')}</small></a>`).join(''):'<p class="muted">No external resource is needed for this response. You can use Find educational resources to request topic-specific links.</p>'}`;
+}
+function safeEducationalUrl(url){try{const u=new URL(url);return u.protocol==='https:'&&APPROVED_DOMAINS.some(d=>u.hostname===d||u.hostname.endsWith('.'+d));}catch(e){return false}}
+function logResourceOpen(encodedUrl,encodedTitle){state.resourceOpens.push({when:new Date().toISOString(),week:state.week,day:state.day,subject:state.aiSubject,skill:currentSkill(state.aiSubject),url:decodeURIComponent(encodedUrl),title:decodeURIComponent(encodedTitle)});save()}
+function localCoach(subject,mode,message){
+ const c=current(), ins=mathInstruction(), m=readingMeta(), resources=CURATED_RESOURCES[subject];
+ if(subject==='reading'){
+   const guide={hint:["Name the topic in 3–6 words.","Find two details that repeat or explain the same big idea.","Complete: The author wants readers to understand that ___. Do not copy one detail as the whole central idea."],mistake:["Return to the exact wording of the question.","Separate a true detail from the idea that covers the whole text.","Use two pieces of passage evidence to test your revised answer."],explain:["Topic tells what the text is about; central idea tells what the author says about that topic.","Supporting details prove or develop the central idea.","An inference combines text evidence with careful reasoning without going beyond the passage."],resource:["Identify the exact reading skill: "+c.readingFocus+".","Use one approved resource below for a short re-teach.","Return to the included passage and retry one question without opening a hint."],practice:["Read this mini-passage: A school replaced several disposable lunch items with washable trays and refill stations. Trash volume dropped, but staff also had to redesign cleaning routines.","State the topic.","Write the central idea, then name one detail that supports it."]};
+   return {title:modeLabel(mode)+": "+c.readingFocus,coach_message:"Work from the text before choosing an answer. I will guide the reasoning rather than complete an active graded item for you.",steps:guide[mode]||guide.hint,check_for_understanding:`What is one sentence from “${m.title}” that most strongly supports your current answer?`,practice_question:mode==='practice'?"What is the central idea of the mini-passage, and which detail best supports it?":"Explain your next step in your own words before returning to the graded question.",resources:mode==='resource'?resources:resources.slice(0,2)};
+ }
+ const guide={hint:[ins.steps[0],ins.steps[1]||"Represent the known information.","Stop before the final calculation and tell yourself what operation or relationship comes next."],mistake:["Rewrite the problem and mark the step where your work first differs from the worked example.",ins.steps[0],"Check the result by substitution, estimation, a graph, or a second method."],explain:[...ins.steps.slice(0,4)],resource:[`Match the resource to ${c.mathStandard}: ${c.mathFocus}.`,"Review one worked example before doing independent practice.","After the resource, solve a fresh problem without copying the demonstration."],practice:[...ins.steps.slice(0,3)]};
+ return {title:modeLabel(mode)+": "+c.mathFocus,coach_message:`Today's target is ${c.mathGoal} The coach will give structure and feedback without revealing the final answer to an active graded item.`,steps:guide[mode]||guide.hint,check_for_understanding:"Which step of the method would you use first, and why?",practice_question:mode==='practice'?generatedLocalPractice(c.mathKind):"Write the next mathematical step only, then check whether it keeps the relationship equivalent.",resources:mode==='resource'?resources:resources.slice(0,2)};
+}
+function generatedLocalPractice(kind){
+ const map={classify:"Classify √27 as rational or irrational and explain how you know.",roots:"Between which consecutive integers does √90 lie? Explain using perfect squares.",scientific:"Compute (4×10^5)(3×10^2) and write the result in scientific notation.",expressions:"Simplify 5(2x+3)-4x.",expressions2:"Simplify -3(2x-4)+5x.",equations:"Solve 6x+5=41 and check by substitution.",equations2:"Solve 7x+3=4x+24.",inequalities:"Solve -3x+4≤16 and explain what happens to the inequality sign.",functions:"Is {(1,4),(2,6),(3,6)} a function? Explain.",slope:"Find the slope through (3,4) and (7,12).",linear:"Write the equation of a line with slope 2 through (3,9).",linearcompare:"Compare y=5x+4 and y=3x+12: which grows faster and which starts higher?",transform:"Translate (-2,4) by <5,-3>.",similarity:"A side 8 becomes 12. What is the scale factor?",pythag:"A right triangle has legs 9 and 12. Find the hypotenuse.",distance:"Find the distance between (2,1) and (8,9).",volume:"Find the volume of a cylinder with r=2 and h=7 in terms of π.",probability:"A bag has 4 red, 3 blue, and 5 green. What is P(blue)?",boxplot:"If Q1=9 and Q3=21, what is the IQR and what does it describe?",scatter:"A scatterplot falls from left to right. Describe the association without claiming causation.",bestfit:"For y=1.5x+8, predict y when x=12 and explain what the prediction means."}; return map[kind]||"Solve 3(2x+1)=21, then verify your answer with a second method.";
+}
+
+function curriculumView(){
+ return `<div class="card"><div class="kicker">24 Weeks • 120 Daily Sessions • 240 Instructional Hours</div><h1>6-Month Virginia Honors Alignment</h1><p class="muted">Each week uses five 2-hour sessions. Reading spirals central idea throughout literary, informational, argumentative, research, and media texts. Math covers the full Grade 8 2023 SOL strand family and ends with synthesis/review.</p></div>
+ <div style="height:14px"></div>${CURRICULUM.map(c=>`<div class="card" style="margin-bottom:10px"><div class="lessonHead"><div><div class="kicker">Week ${c.week}</div><h3>${esc(c.readingFocus)} + ${esc(c.mathFocus)}</h3></div><button class="btn" onclick="state.week=${c.week};state.day=1;state.view='dashboard';save();render()">Open week</button></div><div class="chips"><span class="chip">${esc(c.readingStandard)}</span><span class="chip">${esc(c.mathStandard)}</span></div><p class="muted">${esc(c.mathGoal)}</p></div>`).join("")}`;
+}
+function reportData(kind){
+ let lo,hi;
+ if(kind==="weekly"){lo=hi=state.week}
+ else{hi=state.week;lo=Math.max(1,hi-3)}
+ const arr=Object.values(state.answers).filter(a=>a.week>=lo&&a.week<=hi);
+ const by={};
+ arr.forEach(a=>{(by[a.skill]??=[]).push(a)});
+ const rows=Object.entries(by).map(([skill,x])=>{
+   const score=Math.round(x.reduce((s,a)=>s+(a.correct?1:0)-.08*(a.hints||0),0)/x.length*100);
+   return {skill,score:Math.max(0,score),n:x.length,hints:x.reduce((s,a)=>s+(a.hints||0),0)};
+ }).sort((a,b)=>b.score-a.score);
+ return {lo,hi,arr,rows};
+}
+function buildStudyGuide(kind){
+ const r=reportData(kind), name=state.settings.studentName||"Student", label=kind==="weekly"?`Week ${state.week}`:`Weeks ${r.lo}-${r.hi}`;
+ if(!r.arr.length)return `${name} — ${label} Study Guide\n\nNo scored items yet. Complete daily reading and mathematics practice to generate a personalized guide.`;
+ const strengths=r.rows.filter(x=>x.score>=82), developing=r.rows.filter(x=>x.score>=65&&x.score<82), weak=r.rows.filter(x=>x.score<65);
+ const total=Math.round(r.arr.reduce((s,a)=>s+(a.correct?1:0),0)/r.arr.length*100);
+ const hints=r.arr.reduce((s,a)=>s+(a.hints||0),0);
+ const aiArr=state.aiSessions.filter(a=>a.week>=r.lo&&a.week<=r.hi);
+ const opened=state.resourceOpens.filter(a=>a.week>=r.lo&&a.week<=r.hi);
+ const aiSkills={}; aiArr.forEach(a=>aiSkills[a.skill]=(aiSkills[a.skill]||0)+1);
+ const aiSkillText=Object.entries(aiSkills).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>`• ${k}: ${v} coach session${v===1?"":"s"}`).join("\n");
+ let txt=`${name} — ${label} Adaptive Study Guide\nGenerated: ${new Date().toLocaleString()}\n\nOVERALL\nAccuracy: ${total}%\nQuestions scored: ${r.arr.length}\nHints used: ${hints}\nCurrent adaptive tier: ${tier()}\nAI Study Coach sessions: ${aiArr.length}\nApproved learning resources opened: ${opened.length}\n\nAI SUPPORT PATTERN\n${aiSkillText||"• No AI coaching sessions recorded in this period."}\n\nSTRENGTHS\n`;
+ txt+=(strengths.length?strengths.map(x=>`• ${x.skill}: ${x.score}% (${x.n} items)`).join("\n"):"• No skill is above the strength threshold yet.")+"\n\nDEVELOPING\n";
+ txt+=(developing.length?developing.map(x=>`• ${x.skill}: ${x.score}% — practice for fluency and explanation`).join("\n"):"• None currently.")+"\n\nPRIORITY WEAKNESSES\n";
+ txt+=(weak.length?weak.map(x=>`• ${x.skill}: ${x.score}% — re-teach before advancing difficulty`).join("\n"):"• No priority weakness currently identified.")+"\n\nPERSONALIZED STUDY PLAN\n";
+ const targets=[...weak,...developing].slice(0,4);
+ if(!targets.length) txt+="• Complete one honors transfer task in reading and one in math.\n• Explain one correct answer using a second method.\n";
+ else targets.forEach((x,i)=>{
+   const key=resourceKey(x.skill), res=RESOURCES[key];
+   txt+=`${i+1}. ${x.skill}\n   - Re-teach: ${res?res.title:"Review today's mini-lesson and worked example."}\n   - Practice: ${res?res.practice:"Complete 3 guided items, then 2 independent items."}\n   - Mastery check: earn at least 80% with no more than 1 hint across 4 items.\n`;
+ });
+ txt+="\nTUTOR CONFERENCE QUESTIONS\n• What step feels easiest? What step breaks down first?\n• Which hint helped, and why?\n• Can the student explain why a tempting wrong answer is wrong?\n• Can the student transfer the skill to a new context?\n\nNEXT CYCLE\n";
+ txt+=total>=88?"Move to Honors+ challenge items while continuing spiral review.":total<65?"Use Foundation mode: shorter steps, modeled example, guided practice, then independent check.":"Remain On-Level and target the two lowest skills first.";
+ return txt;
+}
+function resourceKey(skill){
+ if(skill.startsWith("Reading • Central"))return "Reading • Central idea";
+ if(skill.startsWith("Reading • Evidence"))return "Reading • Evidence";
+ if(skill.startsWith("Reading • Vocabulary"))return "Reading • Vocabulary";
+ if(skill.startsWith("Reading • Inference"))return "Reading • Inference";
+ if(skill.startsWith("Reading"))return "Reading • Author / Structure";
+ if(skill.includes("8.NS"))return "8.NS";
+ if(skill.includes("8.CE"))return "8.CE";
+ if(skill.includes("8.MG"))return "8.MG";
+ if(skill.includes("8.PS"))return "8.PS";
+ return "8.PFA";
+}
+function reportsView(){
+ const w=buildStudyGuide("weekly"),m=buildStudyGuide("monthly");
+ return `<div class="card"><div class="kicker">Adaptive Reporting</div><h1>Study Guides & Educator Reports</h1><p class="muted">Reports classify strengths and weaknesses using correctness plus a small hint-use penalty. Weekly reports use the selected week; monthly reports use the selected week and up to the prior three weeks.</p></div>
+ <div class="grid2" style="margin-top:16px"><div class="card"><h2>Weekly study guide</h2><div class="reportText" id="weeklyText">${esc(w)}</div><div class="actions"><button class="btn primary" onclick="emailReport('weekly')">Email weekly report</button><button class="btn" onclick="copyReport('weekly')">Copy</button><button class="btn" onclick="window.print()">Print / PDF</button></div></div>
+ <div class="card"><h2>Monthly study guide</h2><div class="reportText" id="monthlyText">${esc(m)}</div><div class="actions"><button class="btn primary" onclick="emailReport('monthly')">Email monthly report</button><button class="btn" onclick="copyReport('monthly')">Copy</button><button class="btn" onclick="window.print()">Print / PDF</button></div></div></div>
+ <div class="card" style="margin-top:16px"><h2>How adaptive placement works</h2><div class="grid3"><div class="metric"><b>Foundation</b><span class="muted">Below 65% recent weighted mastery. More explicit modeling and smaller-number practice.</span></div><div class="metric"><b>On-Level</b><span class="muted">65–87%. Standard honors pacing with two-hint scaffolding.</span></div><div class="metric"><b>Honors+</b><span class="muted">88%+. Adds transfer/justification prompts and sustained spiral review.</span></div></div></div>`;
+}
+function emailReport(kind){
+ const to=[state.settings.teacherEmail,state.settings.adminEmail].filter(Boolean);
+ if(!to.length){alert("Add a teacher or administrator email in Settings first.");return}
+ const body=buildStudyGuide(kind), subject=`${state.settings.studentName} — ${kind==="weekly"?"Weekly":"Monthly"} VA Honors 8 Progress Report`;
+ location.href=`mailto:${to.join(",")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+async function copyReport(kind){
+ const t=buildStudyGuide(kind); try{await navigator.clipboard.writeText(t);alert("Report copied.");}catch(e){prompt("Copy this report:",t)}
+}
+function tutorView(){
+ const r=reportData("monthly"); let ordered=r.rows.filter(x=>x.score<82).map(x=>resourceKey(x.skill));
+ if(!ordered.length) ordered=["Reading • Central idea","8.PFA","8.NS","8.MG","8.PS"];
+ ordered=[...new Set(ordered)];
+ return `<div class="card"><div class="kicker">Tutor / Parent / Interventionist</div><h1>Adaptive Tutor Guide</h1><p class="muted">The app prioritizes guides connected to skills below 82% in the current four-week reporting window. Use the sequence: diagnose → model → guided practice → independent check → transfer. AI Study Coach usage is also captured in weekly/monthly reports so adults can see where additional support was needed.</p></div>
+ <div style="height:14px"></div>${ordered.map(k=>resourceCard(k)).join("")}
+ <div class="card" style="margin-top:14px"><h2>Additional reading sources</h2><p>Use the app's included passages for the daily core lesson. For added reading volume, use age-appropriate public-domain texts from <a href="https://www.gutenberg.org/" target="_blank" rel="noopener">Project Gutenberg</a>, public science/history materials, or district-approved sources. Tutors should keep the same question routine: central idea → evidence → inference → vocabulary → purpose/structure/tone.</p></div>`;
+}
+function resourceCard(k){
+ const r=RESOURCES[k]; if(!r)return "";
+ return `<div class="card" style="margin-bottom:10px"><div class="kicker">${esc(k)}</div><h2>${esc(r.title)}</h2>${r.steps.map(s=>`<div class="step">${esc(s)}</div>`).join("")}<p><b>Practice move:</b> ${esc(r.practice)}</p><div class="actions">${r.links.map(x=>`<a class="btn" href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join("")}</div></div>`;
+}
+function settingsView(){
+ return `<div class="card"><div class="kicker">Student & Reporting Setup</div><h1>Settings</h1><label>Student name</label><input class="field" id="studentName" value="${esc(state.settings.studentName)}">
+ <label>Teacher email</label><input class="field" id="teacherEmail" type="email" value="${esc(state.settings.teacherEmail)}" placeholder="teacher@school.org">
+ <label>Administrator / second recipient email</label><input class="field" id="adminEmail" type="email" value="${esc(state.settings.adminEmail)}" placeholder="administrator@school.org">
+ <div class="actions"><button class="btn primary" onclick="saveSettings()">Save settings</button><button class="btn" onclick="exportData()">Export progress JSON</button><button class="btn" onclick="resetProgress()">Reset progress</button></div>
+ <div class="notice" style="margin-top:16px"><b>Email behavior:</b> this app opens the device's configured email application with the report, subject, and recipients already filled in. It does not silently transmit student data to a mail server. Direct automatic email delivery would require a secure backend/email integration and school privacy review.</div>
+ <div class="aiCallout"><div class="aiTitle"><div class="aiBadge">AI</div><div><b>AI Study Coach security</b><div class="muted">Live AI runs through Cloudflare Workers AI, not from a secret stored in the browser.</div></div></div><p>This edition uses a Cloudflare Workers AI binding. The tutor is instructed to coach instead of revealing active assessment answers and the server attaches resources only from the approved educational resource library.</p><div class="actions"><button class="btn" onclick="state.view='ai';save();render();setTimeout(checkAIStatus,50)">Check AI connection</button></div></div></div>`;
+}
+function saveSettings(){
+ state.settings.studentName=document.getElementById("studentName").value||"Student";
+ state.settings.teacherEmail=document.getElementById("teacherEmail").value.trim();
+ state.settings.adminEmail=document.getElementById("adminEmail").value.trim();save();alert("Settings saved.");render();
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`${slug(state.settings.studentName)}-va8-progress.json`;a.click();URL.revokeObjectURL(a.href)
+}
+function resetProgress(){if(confirm("Erase all locally stored answers and hint history?")){state.answers={};state.hintUse={};save();render()}}
+function refreshReportMetrics(){}
+function render(){
+ nav(); const el=document.getElementById("main");
+ if(state.view==="dashboard")el.innerHTML=dashboard();
+ else if(state.view==="ai")el.innerHTML=aiTutorView();
+ else if(state.view==="curriculum")el.innerHTML=curriculumView();
+ else if(state.view==="reports")el.innerHTML=reportsView();
+ else if(state.view==="tutor")el.innerHTML=tutorView();
+ else el.innerHTML=settingsView();
+ el.innerHTML+=brandRibbon();
+ if(state.view==="ai")setTimeout(checkAIStatus,20);
+}
+render();
+</script>
+</body>
+</html>

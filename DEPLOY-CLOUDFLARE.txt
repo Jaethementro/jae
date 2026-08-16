@@ -1,0 +1,13 @@
+Y.E.AH VA Honors 8 — FAST DEPLOY
+
+1) Unzip the package.
+2) Install Node.js if needed.
+3) Open PowerShell/Terminal in this folder.
+4) Run: npm install
+5) Run: npx wrangler login
+6) Approve Cloudflare login in browser.
+7) Run: npm run deploy
+8) Copy the workers.dev URL that appears.
+9) Open it -> AI Study Coach -> verify "Cloudflare AI connected".
+
+IMPORTANT: Do not simply double-click public/index.html when testing live AI. That is only an offline preview. Live AI is available through `npm run dev` or the deployed workers.dev URL.
